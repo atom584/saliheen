@@ -13,11 +13,13 @@ final class ClientService
     public static function forCompany(int $companyId): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT cs.*, s.slug, s.name, s.description, s.icon
+            "SELECT cs.*, s.slug, s.name, s.description, s.icon, sr.reviewed_at, sr.status AS request_status
              FROM client_services cs
              JOIN services s ON s.id = cs.service_id
+             LEFT JOIN service_requests sr ON sr.id = cs.request_id
              WHERE cs.company_id = :company
-             ORDER BY FIELD(cs.status, 'active', 'under_review', 'pending_approval', 'inactive'), s.sort_order"
+             ORDER BY FIELD(cs.status, 'active', 'under_review', 'pending_approval', 'inactive'),
+                      (sr.reviewed_at IS NULL), sr.reviewed_at DESC, s.sort_order"
         );
         $stmt->execute([':company' => $companyId]);
         $rows = $stmt->fetchAll();
@@ -173,6 +175,14 @@ final class ClientService
         $stmt->execute([':status' => $status, ':request' => $requestId]);
     }
 
+    public static function rejectForRequest(int $requestId): void
+    {
+        $stmt = Database::connection()->prepare(
+            "UPDATE client_services SET status = 'inactive' WHERE request_id = :request"
+        );
+        $stmt->execute([':request' => $requestId]);
+    }
+
     public static function findForUpdate(int $id): ?array
     {
         $stmt = Database::connection()->prepare(
@@ -185,6 +195,31 @@ final class ClientService
         $stmt->execute([':id' => $id]);
         $row = $stmt->fetch();
         return $row ?: null;
+    }
+
+    public static function findForAdmin(int $id): ?array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT cs.*, s.id AS service_id, s.slug, s.name, s.description, s.icon,
+                    u.full_name AS client_name, u.email AS client_email
+             FROM client_services cs
+             JOIN services s ON s.id = cs.service_id
+             JOIN users u ON u.id = cs.user_id
+             WHERE cs.id = :id
+             LIMIT 1'
+        );
+        $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch();
+        if (!$row) {
+            return null;
+        }
+
+        $featureStmt = Database::connection()->prepare(
+            'SELECT feature FROM service_features WHERE service_id = :id ORDER BY sort_order, id'
+        );
+        $featureStmt->execute([':id' => $row['service_id']]);
+        $row['features'] = $featureStmt->fetchAll(\PDO::FETCH_COLUMN);
+        return $row;
     }
 
     public static function updateFromAdmin(int $id, ?string $staff, ?string $startDate, ?string $notes, int $progress): void

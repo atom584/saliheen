@@ -84,4 +84,28 @@ final class User
         $stmt = Database::connection()->prepare('UPDATE users SET password_hash = :hash WHERE id = :id');
         $stmt->execute([':hash' => $hash, ':id' => $userId]);
     }
+
+    public static function markNotificationsSeen(int $userId): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET notifications_seen_at = NOW() WHERE id = :id');
+        $stmt->execute([':id' => $userId]);
+    }
+
+    public static function updateProfile(int $userId, array $data): void
+    {
+        $stmt = Database::connection()->prepare(
+            'UPDATE users
+             SET full_name = :name, designation = :designation, country = :country,
+                 phone = :phone, whatsapp = :whatsapp
+             WHERE id = :id'
+        );
+        $stmt->execute([
+            ':name' => $data['full_name'],
+            ':designation' => $data['designation'] ?: null,
+            ':country' => $data['country'] ?: null,
+            ':phone' => $data['phone'] ?: null,
+            ':whatsapp' => $data['whatsapp'] ?: null,
+            ':id' => $userId,
+        ]);
+    }
 }

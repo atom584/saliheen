@@ -21,8 +21,11 @@ if (menuToggle && navLinks) {
   const segments = window.location.pathname.split('/').filter(Boolean);
   const last = (segments[segments.length - 1] || '').replace(/\.(html|php)$/, '');
   const section = last ? '/' + last : '/';
+  const rootSection = segments.length > 0 ? '/' + segments[0] : '/';
   navLinks.querySelectorAll('a[data-page]').forEach((link) => {
-    link.classList.toggle('active', link.dataset.page === section);
+    const page = link.dataset.page;
+    const active = page === section || (page !== '/' && page === rootSection);
+    link.classList.toggle('active', active);
   });
 }
 
@@ -31,7 +34,8 @@ if (year) year.textContent = new Date().getFullYear();
 
 const whatsappButton = document.createElement('a');
 whatsappButton.className = 'whatsapp-button';
-whatsappButton.href = 'https://wa.me/8801713079046';
+const whatsappDigits = ((document.body && document.body.dataset.whatsapp) || '').replace(/\D/g, '');
+whatsappButton.href = 'https://wa.me/' + (whatsappDigits || '8801713079046');
 whatsappButton.target = '_blank';
 whatsappButton.rel = 'noopener noreferrer';
 whatsappButton.setAttribute('aria-label', 'Chat with Saliheen & Associates on WhatsApp');

@@ -3,7 +3,7 @@ DirectoryIndex index.php
 DirectorySlash Off
 
 <IfModule mod_authz_core.c>
-  <FilesMatch "(^\.|\.(sql|md|log|ini)$|config\.local\.php$|^router\.php$)">
+  <FilesMatch "(^\.|\.(sql|md|log|ini|zip|tar|gz|7z|rar|bak)$|config\.(local|server)\.php$|^(router|db-check)\.php$)">
     Require all denied
   </FilesMatch>
 </IfModule>
@@ -12,8 +12,9 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
-  # Application internals are never served directly.
-  RewriteRule ^(app|db|routes|setup)(/|$) - [F,L]
+  # Application internals and private data are never served directly.
+  RewriteRule ^(app|db|routes|setup|storage|Documents|tests)(/|$) - [F,L]
+  RewriteRule ^\.git(/|$) - [F,L]
 
   # Legacy .html entry points from the static prototype.
   RewriteRule ^(about|services|team|contact)\.html$ /$1 [R=301,L,NE,QSA]

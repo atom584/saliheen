@@ -27,6 +27,8 @@ return [
         'password' => '',
         'from_email' => 'no-reply@nsaliheen.com',
         'from_name' => 'Saliheen & Associates',
+        // If SMTP fails, try PHP mail() so verification links still leave the server.
+        'fallback_mail' => true,
     ],
 
     'admin_email' => 'admin@nsaliheen.com',

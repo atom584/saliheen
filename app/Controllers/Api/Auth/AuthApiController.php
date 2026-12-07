@@ -182,13 +182,16 @@ final class AuthApiController
         $user = User::findByEmail($email);
         if ($user && $user['status'] === 'active' && !empty($user['email_verified_at'])) {
             $token = EmailToken::create((int) $user['id'], 'reset', 3600);
-            MailService::passwordReset($user, $token);
-            AuditLog::record('auth.password_reset_requested', 'user', (int) $user['id']);
+            $mail = MailService::passwordReset($user, $token);
+            AuditLog::record('auth.password_reset_requested', 'user', (int) $user['id'], ['mail_sent' => $mail['ok']]);
+            if (!$mail['ok']) {
+                error_log('Password reset email delivery failed for user ' . (int) $user['id']);
+            }
         }
 
         json_response([
             'ok' => true,
-            'message' => 'If a verified account exists for that address, a password reset link has been sent. The link expires in 60 minutes.',
+            'message' => 'If a verified account exists for that address, we will attempt to email a reset link. Check your inbox and spam folder. The link expires in 60 minutes. If it does not arrive, contact the firm for help.',
         ]);
     }
 
@@ -298,13 +301,16 @@ final class AuthApiController
         $user = User::findByEmail($email);
         if ($user && empty($user['email_verified_at']) && $user['status'] === 'active') {
             $token = EmailToken::create((int) $user['id'], 'verify', 86400);
-            MailService::verification($user, $token);
-            AuditLog::record('account.verification_resent', 'user', (int) $user['id']);
+            $mail = MailService::verification($user, $token);
+            AuditLog::record('account.verification_resent', 'user', (int) $user['id'], ['mail_sent' => $mail['ok']]);
+            if (!$mail['ok']) {
+                error_log('Verification email delivery failed for user ' . (int) $user['id']);
+            }
         }
 
         json_response([
             'ok' => true,
-            'message' => 'If an unverified account exists for that address, a new verification email has been sent.',
+            'message' => 'If an unverified account exists for that address, we will attempt to send a verification email. Check your inbox and spam folder. If it does not arrive, contact the firm for help.',
         ]);
     }
 
@@ -373,7 +379,7 @@ final class AuthApiController
         $user = User::find((int) $result['user_id']);
         if ($user) {
             AuthService::login($user);
-            MailService::welcome($user, $service);
+            MailService::welcome($user);
             AuditLog::record('account.oauth_completed', 'user', (int) $user['id'], [
                 'provider' => $pending['provider'],
                 'service_id' => $service['id'] ?? null,

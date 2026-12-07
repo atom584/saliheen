@@ -22,6 +22,18 @@ final class LoginController
         $next = isset($_GET['next']) && is_string($_GET['next']) ? $_GET['next'] : '';
         $next = preg_match('#^/client/#', $next) ? $next : '';
 
+        $devCredentials = [];
+        if (config('env') === 'development') {
+            $configured = config('dev_client_login', []);
+            if (is_array($configured) && !empty($configured['email']) && !empty($configured['password'])) {
+                $devCredentials = [
+                    'email' => (string) $configured['email'],
+                    'password' => (string) $configured['password'],
+                    'company' => isset($configured['company']) ? (string) $configured['company'] : '',
+                ];
+            }
+        }
+
         View::render('auth/login', compact(
             'selection',
             'selectionToken',
@@ -30,7 +42,8 @@ final class LoginController
             'googleReady',
             'appleReady',
             'flashHtml',
-            'next'
+            'next',
+            'devCredentials'
         ));
     }
 }

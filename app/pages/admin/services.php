@@ -9,12 +9,11 @@
   <title>Service Management | Admin | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/portal.js') ?>" defer></script>
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
-  <script src="<?= url('/portal/views.js') ?>" defer></script>
-  <script src="<?= url('/portal/paging.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/portal.js') ?>" defer></script>
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
+  <script src="<?= asset_url('/portal/paging.js') ?>" defer></script>
 </head>
 <body class="portal admin">
   <a class="skip" href="#main">Skip to content</a>
@@ -49,51 +48,7 @@
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   </svg>
 
-  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
-    <div class="sb-brand">
-      <a href="<?= url('/') ?>" aria-label="Saliheen &amp; Associates home"><img src="<?= url('/images/saliheen-brand-light.svg') ?>" alt="Saliheen &amp; Associates" /></a>
-      <button class="sb-close" id="sbClose" aria-label="Close navigation"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
-    </div>
-    <nav class="sb-nav">
-      <p class="sb-label">Overview</p>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Dashboard</span></a>
-      <a class="sb-link active" href="<?= url('/admin/services') ?>" aria-current="page"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg><span>Service Management</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#clients"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Client Management</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#companies"><svg viewBox="0 0 24 24"><use href="#i-building"/></svg><span>Company Management</span></a>
-
-      <p class="sb-label">Legal operations</p>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#matters"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg><span>Legal Matters</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#governance"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>Corporate Governance</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#compliance"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg><span>Compliance Management</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#cyber"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg><span>Cyber Governance</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#labour"><svg viewBox="0 0 24 24"><use href="#i-briefcase"/></svg><span>Labor &amp; HR Governance</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#board"><svg viewBox="0 0 24 24"><use href="#i-bank"/></svg><span>Board Decision Support</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#adr"><svg viewBox="0 0 24 24"><use href="#i-gavel"/></svg><span>Disciplinary &amp; ADR</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#advisory"><svg viewBox="0 0 24 24"><use href="#i-bank"/></svg><span>Legal &amp; Financial Advisory</span></a>
-
-      <p class="sb-label">Workflow</p>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#tasks"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>Task Management</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#calendar"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg><span>Compliance Calendar</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#documents"><svg viewBox="0 0 24 24"><use href="#i-folder"/></svg><span>Document Management</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#reports"><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg><span>Reports &amp; Analytics</span></a>
-
-      <p class="sb-label">Commercial</p>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#packages"><svg viewBox="0 0 24 24"><use href="#i-package"/></svg><span>Service Packages</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#billing"><svg viewBox="0 0 24 24"><use href="#i-card"/></svg><span>Billing &amp; Payments</span></a>
-
-      <p class="sb-label">Administration</p>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#users"><svg viewBox="0 0 24 24"><use href="#i-id"/></svg><span>User Management</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#messages"><svg viewBox="0 0 24 24"><use href="#i-msg"/></svg><span>Messages &amp; Support</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#notifications"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg><span>Notifications</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#audit"><svg viewBox="0 0 24 24"><use href="#i-history"/></svg><span>Audit Logs</span></a>
-      <a class="sb-link" href="<?= url('/admin/dashboard') ?>#settings"><svg viewBox="0 0 24 24"><use href="#i-cog"/></svg><span>Settings</span></a>
-    </nav>
-    <div class="sb-foot">
-      <a class="sb-back" href="<?= url('/') ?>"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg>Public website</a>
-      <a class="sb-back" href="<?= url('/admin-login') ?>" data-logout="<?= url('/api/auth/logout.php') ?>" data-login="<?= url('/admin-login') ?>" data-csrf="<?= e(csrf_token()) ?>">Sign out</a>
-    </div>
-  </aside>
-  <div class="sb-scrim" id="scrim"></div>
+  <?php App\Core\View::partial("admin-sidebar", ["sidebarActive" => "services"]); ?>
 
   <div class="main">
     <header class="topbar">
@@ -168,13 +123,13 @@
 
       <section id="service-requests" aria-labelledby="requestsHeading">
         <div class="card-head" style="margin-bottom: 10px">
-          <div><h2 id="requestsHeading">Service requests</h2><p>Filter by service, client, date or status. Only administrators can approve and activate additional services.</p></div>
+          <div><h2 id="requestsHeading">Service requests</h2><p>Filter by service, client, phone number, date or status. Only administrators can approve and activate additional services.</p></div>
         </div>
 
         <form class="filter-bar" method="get" action="<?= url('/admin/services') ?>">
           <div class="field">
-            <label for="filterQ">Client or company</label>
-            <input id="filterQ" name="q" type="search" value="<?= e($filters['q']) ?>" placeholder="Name, email or company">
+            <label for="filterQ">Client, company or phone</label>
+            <input id="filterQ" name="q" type="search" value="<?= e($filters['q']) ?>" placeholder="Name, email, phone or company">
           </div>
           <div class="field">
             <label for="filterService">Service</label>
@@ -211,7 +166,7 @@
         <div id="request-results" data-pager-region>
         <?php if ($requests): ?>
           <div class="table-wrap">
-            <table class="admin-table">
+            <table class="admin-table t-stack">
               <thead>
                 <tr>
                   <th>Request ID</th>
@@ -227,23 +182,31 @@
               <tbody>
                 <?php foreach ($requests as $request): ?>
                   <tr>
-                    <td><b><?= e(service_request_ref((int) $request['id'])) ?></b></td>
-                    <td><b><?= e($request['client_name']) ?></b><span class="meta"><?= e($request['client_email']) ?></span></td>
-                    <td><b><?= e($request['company_name']) ?></b><span class="meta"><?= e($request['country'] ?? $request['company_country'] ?? '') ?></span></td>
-                    <td><b><?= e($request['service_name']) ?></b></td>
-                    <td><?= e(format_date($request['created_at'])) ?></td>
-                    <td><?= e($request['assigned_staff'] ?: '—') ?></td>
-                    <td><span class="status-pill <?= e(match ($request['status']) {
+                    <td data-label="Request"><a class="link" href="<?= url('/admin/requests/' . (int) $request['id']) ?>"><b><?= e(service_request_ref((int) $request['id'])) ?></b></a></td>
+                    <td data-label="Client"><b><?= e($request['client_name']) ?></b><span class="meta"><?= e($request['client_email']) ?></span></td>
+                    <td data-label="Company"><b><?= e($request['company_name']) ?></b><span class="meta"><?= e($request['country'] ?? $request['company_country'] ?? '') ?></span></td>
+                    <td data-label="Service"><b><?= e($request['service_name']) ?></b></td>
+                    <td data-label="Registered"><?= e(format_date($request['created_at'])) ?></td>
+                    <td data-label="Staff"><?= e($request['assigned_staff'] ?: '—') ?></td>
+                    <td data-label="Status"><span class="status-pill <?= e(match ($request['status']) {
                         'approved' => 'ok',
                         'rejected' => 'neutral',
                         'under_review' => 'info',
                         default => 'med',
                     }) ?>"><?= e(request_status_label($request['status'])) ?></span></td>
-                    <td>
-                      <details class="req-actions">
+                    <td data-label="">
+                      <?php if (!empty($request['assignment_id'])): ?>
+                        <a class="link" href="<?= url('/admin/services/' . (int) $request['assignment_id']) ?>" style="display: block; margin-bottom: 6px">Service dashboard</a>
+                      <?php endif; ?>
+                      <?php if (in_array($request['status'], ['pending', 'under_review'], true)): ?>
+                        <a class="link" href="<?= url('/admin/requests/' . (int) $request['id']) ?>" style="display: block; margin-bottom: 6px">Review &amp; approve</a>
+                      <?php endif; ?>
+                      <details class="req-actions row-editor">
                         <summary aria-label="Manage request <?= e(service_request_ref((int) $request['id'])) ?>">Manage</summary>
                         <form class="admin-request-form" method="post" action="<?= url('/admin/services') ?>">
                           <?= csrf_field() ?>
+                          <button class="row-editor-close" type="button" data-close-details aria-label="Close editor">&times;</button>
+                          <p class="row-editor-title">Manage request <?= e(service_request_ref((int) $request['id'])) ?></p>
                           <input type="hidden" name="request_id" value="<?= (int) $request['id'] ?>">
                           <div class="field">
                             <label for="staff-<?= (int) $request['id'] ?>">Assigned staff</label>
@@ -254,15 +217,15 @@
                             <input id="start-<?= (int) $request['id'] ?>" name="start_date" type="date" value="<?= e($request['activation_date'] ? substr((string) $request['activation_date'], 0, 10) : '') ?>">
                           </div>
                           <div class="field" style="grid-column: span 2">
-                            <label for="notes-<?= (int) $request['id'] ?>">Internal notes</label>
-                            <textarea id="notes-<?= (int) $request['id'] ?>" name="admin_notes" rows="2" maxlength="2000" placeholder="Internal note visible to the client's service workspace"><?= e($request['admin_notes'] ?? '') ?></textarea>
+                            <label for="notes-<?= (int) $request['id'] ?>">Internal notes (admin only)</label>
+                            <textarea id="notes-<?= (int) $request['id'] ?>" name="admin_notes" rows="2" maxlength="2000" placeholder="Never shown to the client. Appears in the request conversation inbox."><?= e($request['admin_notes'] ?? '') ?></textarea>
                           </div>
                           <?php if (!empty($request['request_description'])): ?><p class="admin-note" style="grid-column: 1 / -1">Client note: <?= e($request['request_description']) ?></p><?php endif; ?>
                           <div class="form-actions">
                             <?php if ($request['status'] !== 'under_review' && $request['status'] !== 'approved'): ?><button class="btn review" type="submit" name="action" value="review">Mark under review</button><?php endif; ?>
                             <?php if ($request['status'] !== 'approved'): ?><button class="btn approve" type="submit" name="action" value="approve">Approve &amp; activate</button><?php endif; ?>
                             <?php if ($request['status'] !== 'rejected'): ?><button class="btn reject" type="submit" name="action" value="reject">Reject</button><?php endif; ?>
-                            <button class="btn ghost" type="submit" name="action" value="update">Save assignment details</button>
+                            <a class="btn ghost" href="<?= url('/admin/requests/' . (int) $request['id']) ?>">Full review page</a>
                           </div>
                         </form>
                       </details>
@@ -285,27 +248,30 @@
         </div>
         <?php if ($assignments): ?>
           <div class="table-wrap">
-            <table class="admin-table">
+            <table class="admin-table t-stack">
               <thead>
                 <tr><th>Client</th><th>Company</th><th>Service</th><th>Status</th><th>Staff / start</th><th>Progress</th><th>Actions</th></tr>
               </thead>
               <tbody>
                 <?php foreach ($assignments as $assignment): ?>
                   <tr>
-                    <td><b><?= e($assignment['client_name']) ?></b><span class="meta"><?= e($assignment['client_email']) ?></span></td>
-                    <td><?= e($assignment['company_name']) ?></td>
-                    <td><b><?= e($assignment['service_name']) ?></b><?php if (!empty($assignment['admin_notes'])): ?><span class="meta"><?= e(mb_substr((string) $assignment['admin_notes'], 0, 90)) ?></span><?php endif; ?></td>
-                    <td><span class="status-pill <?= e(service_status_tone($assignment['status'])) ?>"><?= e(service_status_label($assignment['status'])) ?></span></td>
-                    <td><?= e($assignment['assigned_staff'] ?: '—') ?><span class="meta"><?= e(format_date($assignment['activation_date'] ?? null)) ?></span></td>
-                    <td>
+                    <td data-label="Client"><b><?= e($assignment['client_name']) ?></b><span class="meta"><?= e($assignment['client_email']) ?></span></td>
+                    <td data-label="Company"><?= e($assignment['company_name']) ?></td>
+                    <td data-label="Service"><b><?= e($assignment['service_name']) ?></b><?php if (!empty($assignment['admin_notes'])): ?><span class="meta"><?= e(mb_substr((string) $assignment['admin_notes'], 0, 90)) ?></span><?php endif; ?></td>
+                    <td data-label="Status"><span class="status-pill <?= e(service_status_tone($assignment['status'])) ?>"><?= e(service_status_label($assignment['status'])) ?></span></td>
+                    <td data-label="Staff"><?= e($assignment['assigned_staff'] ?: '—') ?><span class="meta"><?= e(format_date($assignment['activation_date'] ?? null)) ?></span></td>
+                    <td data-label="Progress">
                       <div class="progress-track" style="min-width: 90px" role="img" aria-label="<?= (int) $assignment['progress'] ?> percent complete"><span style="width: <?= (int) $assignment['progress'] ?>%"></span></div>
                       <span class="meta"><?= (int) $assignment['progress'] ?>%</span>
                     </td>
-                    <td>
-                      <details class="req-actions">
+                    <td data-label="">
+                      <a class="link" href="<?= url('/admin/services/' . (int) $assignment['id']) ?>" style="display: block; margin-bottom: 6px">Open dashboard</a>
+                      <details class="req-actions row-editor">
                         <summary aria-label="Manage assignment">Manage</summary>
                         <form class="admin-request-form" method="post" action="<?= url('/admin/services') ?>">
                           <?= csrf_field() ?>
+                          <button class="row-editor-close" type="button" data-close-details aria-label="Close editor">&times;</button>
+                          <p class="row-editor-title">Manage assignment — <?= e($assignment['service_name']) ?></p>
                           <input type="hidden" name="assignment_id" value="<?= (int) $assignment['id'] ?>">
                           <div class="field">
                             <label for="astaff-<?= (int) $assignment['id'] ?>">Assigned staff</label>
@@ -320,8 +286,8 @@
                             <input id="aprogress-<?= (int) $assignment['id'] ?>" name="progress" type="number" min="0" max="100" value="<?= (int) $assignment['progress'] ?>">
                           </div>
                           <div class="field">
-                            <label for="anotes-<?= (int) $assignment['id'] ?>">Internal notes</label>
-                            <input id="anotes-<?= (int) $assignment['id'] ?>" name="admin_notes" type="text" maxlength="2000" value="<?= e($assignment['admin_notes'] ?? '') ?>">
+                            <label for="anotes-<?= (int) $assignment['id'] ?>">Internal notes (admin only)</label>
+                            <input id="anotes-<?= (int) $assignment['id'] ?>" name="admin_notes" type="text" maxlength="2000" placeholder="Never shown to the client" value="<?= e($assignment['admin_notes'] ?? '') ?>">
                           </div>
                           <div class="form-actions">
                             <button class="btn ghost" type="submit" name="action" value="update">Save details</button>
@@ -344,23 +310,11 @@
         <?php endif; ?>
       </section>
 
-      <section class="admin-split" style="margin-top: 24px">
-        <section class="card">
-          <div class="card-head"><div><h2>Service operations</h2><p>Documents, communication and service tasks.</p></div></div>
-          <div class="quick">
-            <a href="<?= url('/admin/dashboard') ?>#"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-folder"/></svg></span>Document management<span>&rarr;</span></a>
-            <a href="<?= url('/admin/dashboard') ?>#"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-msg"/></svg></span>Client communication<span>&rarr;</span></a>
-            <a href="<?= url('/admin/dashboard') ?>#"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Service tasks<span>&rarr;</span></a>
-          </div>
-          <p class="admin-note" style="margin-top: 12px">Assignment notes entered above appear in the client's dedicated service workspace. Documents, messages and tasks stay within their existing modules and are scoped to the selected company.</p>
-        </section>
-
-        <section class="admin-panel">
-          <h2 class="panel-title">Approval rules</h2>
-          <p class="admin-note"><strong>Initial service:</strong> the service chosen at registration is reserved and activated automatically after email verification.</p>
-          <p class="admin-note" style="margin-top: 8px"><strong>Additional services:</strong> requests stay pending until an administrator approves them. Approval activates the assignment; rejection records the decision without activating the service.</p>
-          <p class="admin-note" style="margin-top: 8px"><strong>Isolation:</strong> each account belongs to one company, and client workspaces only expose that company's assignments, notes and records.</p>
-        </section>
+      <section class="admin-panel" style="margin-top: 24px">
+        <h2 class="panel-title">Approval rules</h2>
+        <p class="admin-note"><strong>Every request:</strong> the service chosen by a client becomes a service request shown above. It stays pending until an administrator reviews it; approval assigns the legal professional and activates the service in the client's workspace.</p>
+        <p class="admin-note" style="margin-top: 8px"><strong>Additional services:</strong> requests stay pending until an administrator approves them. Approval activates the assignment; rejection records the decision and closes the client's access to that service until a new request is approved.</p>
+        <p class="admin-note" style="margin-top: 8px"><strong>Isolation:</strong> each account belongs to one company, and client workspaces only expose that company's assignments, notes and records. Assignment notes entered above appear in the client's dedicated service workspace.</p>
       </section>
     </main>
   </div>

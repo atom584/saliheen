@@ -50,18 +50,58 @@ final class MailService
             . chunk_split(base64_encode($html), 76, "\r\n")
             . '--' . $boundary . "--\r\n";
 
-        $transport = (string) config('mail.transport', 'smtp');
+        $transport = strtolower(trim((string) config('mail.transport', 'smtp')));
         if ($transport === 'log') {
             $line = '[' . date('c') . "] To: {$to} | Subject: {$subject}\r\n{$text}\r\n\r\n";
             @file_put_contents(sys_get_temp_dir() . '/saliheen-mail.log', $line, FILE_APPEND);
             return ['ok' => true];
         }
 
+        if ($transport === 'mail') {
+            if (!function_exists('mail')) {
+                return ['ok' => false, 'error' => 'PHP mail() is not available on this server.'];
+            }
+            $result = self::mailSend($to, $subject, $headers, $body, $fromEmail);
+            if (!$result['ok']) {
+                error_log('Mail send failed for ' . $to . ': ' . ($result['error'] ?? 'unknown error'));
+            }
+            return $result;
+        }
+
         $result = self::smtpSend($to, implode("\r\n", $headers), $body);
+        if (!$result['ok'] && (bool) config('mail.fallback_mail', true) && function_exists('mail')) {
+            $fallback = self::mailSend($to, $subject, $headers, $body, $fromEmail);
+            if ($fallback['ok']) {
+                error_log('SMTP failed for ' . $to . '; message delivered through PHP mail(). SMTP error: ' . ($result['error'] ?? 'unknown error'));
+                return $fallback;
+            }
+            $result['error'] = trim(($result['error'] ?? 'SMTP failed') . '; PHP mail() fallback failed: ' . ($fallback['error'] ?? 'unknown error'));
+        }
         if (!$result['ok']) {
             error_log('Mail send failed for ' . $to . ': ' . ($result['error'] ?? 'unknown error'));
         }
         return $result;
+    }
+
+    /**
+     * Fallback transport for hosts where outbound SMTP is not configured.
+     *
+     * @return array{ok: bool, error?: string}
+     */
+    private static function mailSend(string $to, string $subject, array $headers, string $body, string $fromEmail): array
+    {
+        $lines = [];
+        foreach ($headers as $header) {
+            if (str_starts_with($header, 'To:') || str_starts_with($header, 'Subject:')) {
+                continue;
+            }
+            $lines[] = $header;
+        }
+        $params = PHP_OS_FAMILY === 'Windows' ? '' : '-f' . $fromEmail;
+        $accepted = @mail($to, $subject, $body, implode("\r\n", $lines), $params);
+        return $accepted
+            ? ['ok' => true]
+            : ['ok' => false, 'error' => 'PHP mail() rejected the message.'];
     }
 
     /**
@@ -283,5 +323,69 @@ final class MailService
             . self::button('Review in Service Management', $link)
         );
         self::send($adminEmail, 'Saliheen Service Management', 'New service request — ' . $service['name'], $html);
+    }
+
+    public static function clientInfoRequested(array $request, string $message): void
+    {
+        $name = (string) ($request['client_name'] ?? 'there');
+        $link = absolute_url('/client/requests/' . (int) $request['id']);
+        $html = self::htmlLayout(
+            'Information needed on your service request',
+            '<p style="margin:0 0 14px">Dear ' . e($name) . ',</p>'
+            . '<p style="margin:0 0 14px">We need a little more information before we can complete the review of your request for <strong>' . e((string) $request['service_name']) . '</strong> (' . e(service_request_ref((int) $request['id'])) . ').</p>'
+            . '<blockquote style="margin:0 0 18px;padding:12px 16px;border-left:3px solid #c6a15b;background:#faf7f0;color:#4a4146">' . nl2br(e($message)) . '</blockquote>'
+            . self::button('Open the request', $link)
+        );
+        self::send((string) $request['client_email'], $name, 'Information needed — ' . $request['service_name'], $html);
+    }
+
+    public static function clientServiceApproved(array $request): void
+    {
+        $name = (string) ($request['client_name'] ?? 'there');
+        $link = absolute_url('/client/services/' . ($request['service_slug'] ?? ''));
+        $html = self::htmlLayout(
+            'Your service is active',
+            '<p style="margin:0 0 14px">Dear ' . e($name) . ',</p>'
+            . '<p style="margin:0 0 14px">Your request <strong>' . e(service_request_ref((int) $request['id'])) . '</strong> has been approved. <strong>' . e((string) $request['service_name']) . '</strong> is now active in your client workspace.</p>'
+            . self::button('Open my service workspace', $link)
+        );
+        self::send((string) $request['client_email'], $name, 'Service activated — ' . $request['service_name'], $html);
+    }
+
+    public static function invoiceIssued(array $user, array $invoice, int $requestId): void
+    {
+        $name = (string) ($user['full_name'] ?? 'there');
+        $link = absolute_url('/client/requests/' . $requestId);
+        $html = self::htmlLayout(
+            'Invoice ' . $invoice['reference'] . ' issued',
+            '<p style="margin:0 0 14px">Dear ' . e($name) . ',</p>'
+            . '<p style="margin:0 0 14px">A new invoice has been added to your service request.</p>'
+            . '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:13px;border-collapse:collapse">'
+            . '<tr><td style="padding:8px 0;border-bottom:1px solid #eee;color:#777176">Invoice</td><td style="padding:8px 0;border-bottom:1px solid #eee"><strong>' . e($invoice['reference']) . '</strong></td></tr>'
+            . '<tr><td style="padding:8px 0;border-bottom:1px solid #eee;color:#777176">Description</td><td style="padding:8px 0;border-bottom:1px solid #eee">' . e($invoice['description']) . '</td></tr>'
+            . '<tr><td style="padding:8px 0;color:#777176">Amount</td><td style="padding:8px 0"><strong>' . e(money($invoice['amount'], $invoice['currency'])) . '</strong></td></tr>'
+            . '</table>'
+            . self::button('View and pay in the portal', $link)
+            . '<p style="margin:18px 0 0;font-size:12px;color:#777176">Payments are verified by the firm before an invoice is marked paid.</p>'
+        );
+        self::send((string) $user['email'], $name, 'Invoice ' . $invoice['reference'] . ' — Saliheen & Associates', $html);
+    }
+
+    public static function paymentVerified(array $payment, array $invoice): void
+    {
+        $name = (string) ($payment['submitted_by'] ?? 'there');
+        if (empty($payment['submitted_email'])) {
+            return;
+        }
+        $reference = isset($invoice['reference'])
+            ? (string) $invoice['reference']
+            : invoice_reference((int) ($invoice['id'] ?? 0));
+        $html = self::htmlLayout(
+            'Payment verified',
+            '<p style="margin:0 0 14px">Dear ' . e($name) . ',</p>'
+            . '<p style="margin:0 0 14px">Your payment of <strong>' . e(money($payment['amount'], $payment['currency'])) . '</strong> for invoice <strong>' . e($reference) . '</strong> has been verified and the invoice is now marked paid.</p>'
+            . self::button('Open my billing history', absolute_url('/client/billing'))
+        );
+        self::send((string) $payment['submitted_email'], $name, 'Payment verified — ' . $reference, $html);
     }
 }

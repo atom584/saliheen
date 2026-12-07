@@ -11,7 +11,7 @@ final class Config
     public static function load(string $directory): void
     {
         $config = [];
-        foreach (['app', 'database', 'mail', 'oauth', 'security'] as $name) {
+        foreach (['app', 'database', 'mail', 'oauth', 'security', 'booking', 'payments'] as $name) {
             $path = rtrim($directory, '/\\') . DIRECTORY_SEPARATOR . $name . '.php';
             if (is_file($path)) {
                 $values = require $path;
@@ -21,7 +21,7 @@ final class Config
             }
         }
 
-        $local = rtrim($directory, '/\\') . DIRECTORY_SEPARATOR . 'config.local.php';
+        $local = rtrim($directory, '/\\') . DIRECTORY_SEPARATOR . (self::isLocalRuntime() ? 'config.local.php' : 'config.server.php');
         if (is_file($local)) {
             $values = require $local;
             if (is_array($values)) {
@@ -30,6 +30,20 @@ final class Config
         }
 
         self::$items = self::applyEnvironment($config);
+    }
+
+    private static function isLocalRuntime(): bool
+    {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            return false;
+        }
+        if (PHP_SAPI === 'cli') {
+            return true;
+        }
+        $address = PHP_SAPI === 'cli-server'
+            ? ($_SERVER['REMOTE_ADDR'] ?? '')
+            : ($_SERVER['SERVER_ADDR'] ?? '');
+        return in_array($address, ['127.0.0.1', '::1'], true);
     }
 
     public static function get(?string $key = null, mixed $default = null): mixed
@@ -96,6 +110,7 @@ final class Config
             'SA_MAIL_FROM' => ['mail', 'from_email'],
             'SA_ADMIN_EMAIL' => ['admin_email'],
             'SA_SECURE_COOKIES' => ['security', 'secure_cookies'],
+            'SA_BOOKING_URL' => ['booking', 'calendar_url'],
             'SA_GOOGLE_CLIENT_ID' => ['oauth', 'google', 'client_id'],
             'SA_GOOGLE_CLIENT_SECRET' => ['oauth', 'google', 'client_secret'],
             'SA_APPLE_CLIENT_ID' => ['oauth', 'apple', 'client_id'],
@@ -103,6 +118,9 @@ final class Config
             'SA_APPLE_KEY_ID' => ['oauth', 'apple', 'key_id'],
             'SA_APPLE_PRIVATE_KEY_PATH' => ['oauth', 'apple', 'private_key_path'],
             'SA_APPLE_PRIVATE_KEY' => ['oauth', 'apple', 'private_key'],
+            'SA_SSLCOMMERZ_STORE_ID' => ['payments', 'sslcommerz', 'store_id'],
+            'SA_SSLCOMMERZ_STORE_PASSWORD' => ['payments', 'sslcommerz', 'store_password'],
+            'SA_SSLCOMMERZ_SANDBOX' => ['payments', 'sslcommerz', 'sandbox'],
         ];
 
         foreach ($map as $envKey => $path) {
@@ -120,7 +138,7 @@ final class Config
             if (in_array($envKey, ['SA_DB_PORT', 'SA_MAIL_PORT'], true)) {
                 $value = (int) $value;
             }
-            if ($envKey === 'SA_SECURE_COOKIES') {
+            if (in_array($envKey, ['SA_SECURE_COOKIES', 'SA_SSLCOMMERZ_SANDBOX'], true)) {
                 $value = filter_var($value, FILTER_VALIDATE_BOOLEAN);
             }
             $ref = $value;

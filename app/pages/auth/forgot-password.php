@@ -8,10 +8,10 @@
   <title>Forgot Password | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/auth.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/auth.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
 </head>
 <body class="portal auth-page">
   <main class="auth">
@@ -39,7 +39,7 @@
         <h2>Forgot your password?</h2>
         <p class="lead">Enter the business email linked to your account. If a verified account exists, we will send a reset link.</p>
 
-        <form class="auth-form" data-api="<?= url('/api/auth/forgot-password.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
+        <form class="auth-form" method="post" action="<?= url('/api/auth/forgot-password.php') ?>" data-api="<?= url('/api/auth/forgot-password.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
           <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
           <div class="field">
             <label for="resetEmail">Business email <em>*</em></label>

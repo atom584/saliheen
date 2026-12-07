@@ -9,11 +9,10 @@
   <title>Admin Dashboard | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/portal.js') ?>" defer></script>
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
-  <script src="<?= url('/portal/views.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/portal.js') ?>" defer></script>
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
 </head>
 <body class="portal admin">
   <a class="skip" href="#main">Skip to content</a>
@@ -48,66 +47,18 @@
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   </svg>
 
-  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
-    <div class="sb-brand">
-      <a href="<?= url('/') ?>" aria-label="Saliheen &amp; Associates home"><img src="<?= url('/images/saliheen-brand-light.svg') ?>" alt="Saliheen &amp; Associates" /></a>
-      <button class="sb-close" id="sbClose" aria-label="Close navigation"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
-    </div>
-    <nav class="sb-nav">
-      <p class="sb-label">Overview</p>
-      <a class="sb-link active" href="#" aria-current="page"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Dashboard</span></a>
-      <a class="sb-link" href="<?= url('/admin/services') ?>"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg><span>Service Management</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Client Management</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-building"/></svg><span>Company Management</span></a>
-
-      <p class="sb-label">Legal operations</p>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg><span>Legal Matters</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>Corporate Governance</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg><span>Compliance Management</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg><span>Cyber Governance</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-briefcase"/></svg><span>Labor &amp; HR Governance</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-bank"/></svg><span>Board Decision Support</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-gavel"/></svg><span>Disciplinary &amp; ADR</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-bank"/></svg><span>Legal &amp; Financial Advisory</span></a>
-
-      <p class="sb-label">Workflow</p>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>Task Management</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg><span>Compliance Calendar</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-folder"/></svg><span>Document Management</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg><span>Reports &amp; Analytics</span></a>
-
-      <p class="sb-label">Commercial</p>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-package"/></svg><span>Service Packages</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-card"/></svg><span>Billing &amp; Payments</span></a>
-
-      <p class="sb-label">Administration</p>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-id"/></svg><span>User Management</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-msg"/></svg><span>Messages &amp; Support</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg><span>Notifications</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-history"/></svg><span>Audit Logs</span></a>
-      <a class="sb-link" href="#"><svg viewBox="0 0 24 24"><use href="#i-cog"/></svg><span>Settings</span></a>
-    </nav>
-    <div class="sb-foot">
-      <a class="sb-back" href="<?= url('/') ?>"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg>Public website</a>
-      <a class="sb-back" href="<?= url('/admin-login') ?>" data-logout="<?= url('/api/auth/logout.php') ?>" data-login="<?= url('/admin-login') ?>" data-csrf="<?= e(csrf_token()) ?>">Sign out</a>
-    </div>
-  </aside>
-  <div class="sb-scrim" id="scrim"></div>
+  <?php App\Core\View::partial("admin-sidebar", ["sidebarActive" => "dashboard"]); ?>
 
   <div class="main">
     <header class="topbar">
       <button class="icon-btn menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
       <div class="crumbs"><span>Admin</span><span>/</span><strong>Dashboard</strong></div>
       <div class="top-actions">
-        <label class="search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input type="search" placeholder="Search clients, matters, documents" aria-label="Search" /></label>
-        <span class="chip ok">Portal connected</span>
-        <button class="icon-btn bell" aria-label="Notifications"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg><span class="dot"></span></button>
         <div class="avatar" title="<?= e($admin['full_name']) ?>"><?= e($initials ?: 'SA') ?></div>
       </div>
     </header>
 
     <main class="workspace" id="main">
-      <div class="view" id="view-home">
       <?= $flashHtml ?>
       <div class="page-head">
         <div>
@@ -116,8 +67,7 @@
           <p class="sub">Here's the live service overview for Saliheen &amp; Associates.</p>
         </div>
         <div class="head-actions">
-          <a class="btn ghost" href="<?= url('/admin/services') ?>#service-requests">Service requests</a>
-          <a class="btn solid" href="<?= url('/admin/services') ?>"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg>Service Management</a>
+          <a class="btn solid" href="<?= url('/admin/services') ?>#service-requests"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>Review <?= (int) $stats['pending_requests'] ?> request<?= (int) $stats['pending_requests'] === 1 ? '' : 's' ?></a>
         </div>
       </div>
 
@@ -128,9 +78,9 @@
           <small><span class="delta up"><?= (int) $stats['recent_clients'] ?></span> joined in 30 days</small>
         </article>
         <article class="stat">
-          <div class="stat-top"><span class="stat-label">Companies</span><span class="stat-icon"><svg viewBox="0 0 24 24"><use href="#i-building"/></svg></span></div>
-          <strong><?= (int) $stats['companies'] ?></strong>
-          <small>one company per account</small>
+          <div class="stat-top"><span class="stat-label">Payments to verify</span><span class="stat-icon"><svg viewBox="0 0 24 24"><use href="#i-card"/></svg></span></div>
+          <strong><?= (int) $pendingPayments ?></strong>
+          <small><a href="<?= url('/admin/billing') ?>#pending">Verify payments</a></small>
         </article>
         <article class="stat">
           <div class="stat-top"><span class="stat-label">Active service assignments</span><span class="stat-icon"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></div>
@@ -140,52 +90,11 @@
         <article class="stat">
           <div class="stat-top"><span class="stat-label">Pending service requests</span><span class="stat-icon"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg></span></div>
           <strong><?= (int) $stats['pending_requests'] ?></strong>
-          <small><a href="<?= url('/admin/services') ?>#service-requests">Review requests</a></small>
+          <small>waiting for your review</small>
         </article>
       </section>
 
-      <div class="grid-charts">
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2>Client registrations</h2>
-              <p>New client accounts over the last six months.</p>
-            </div>
-            <a class="link" href="<?= url('/admin/services') ?>#analytics">Service analytics</a>
-          </div>
-          <div class="trend-bars" role="img" aria-label="Client registrations for the last six months">
-            <?php foreach ($analytics['trend'] as $month): ?>
-              <?php $height = max(3, (int) round(((int) $month['registrations'] / $maxRegistrations) * 100)); ?>
-              <div class="trend-bar" title="<?= e($month['month']) ?>: <?= (int) $month['registrations'] ?> registrations">
-                <b><?= (int) $month['registrations'] ?></b>
-                <i style="height: <?= $height ?>%"></i>
-                <small><?= e(date('M', strtotime($month['month'] . '-01'))) ?></small>
-              </div>
-            <?php endforeach; ?>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2>Service catalogue</h2>
-              <p>Client assignments by service.</p>
-            </div>
-            <a class="link" href="<?= url('/admin/services') ?>#catalogue">Manage</a>
-          </div>
-          <ul class="list">
-            <?php foreach (array_slice($analytics['services'], 0, 4) as $service): ?>
-              <li>
-                <span class="stat-icon" style="flex: none"><svg viewBox="0 0 24 24"><use href="#<?= e($service['icon']) ?>"/></svg></span>
-                <span class="meta"><b><?= e($service['name']) ?></b><span><?= (int) $service['active_clients'] ?> active · <?= (int) $service['pending_clients'] ?> pending</span></span>
-                <span class="pill <?= (int) $service['total_clients'] > 0 ? 'info' : 'neutral' ?>"><?= (int) $service['total_clients'] ?></span>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </section>
-      </div>
-
-      <div class="grid-main">
+      <div class="grid-main admin-overview-grid">
         <section class="card">
           <div class="card-head">
             <div>
@@ -195,22 +104,23 @@
             <a class="link" href="<?= url('/admin/services') ?>#service-requests">All requests</a>
           </div>
           <?php if ($recentRequests): ?>
-            <div class="table-wrap">
-              <table class="t">
-                <thead><tr><th>Request ID</th><th>Client</th><th>Service</th><th>Requested</th><th>Status</th></tr></thead>
+            <div class="table-wrap recent-requests-table">
+              <table class="t t-stack">
+                <thead><tr><th>Request ID</th><th>Client</th><th>Service</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead>
                 <tbody>
                   <?php foreach ($recentRequests as $request): ?>
                     <tr>
-                      <td><?= e(service_request_ref((int) $request['id'])) ?></td>
-                      <td><b><?= e($request['client_name']) ?></b><span class="meta"><?= e($request['company_name']) ?></span></td>
-                      <td><?= e($request['service_name']) ?></td>
-                      <td><?= e(format_date($request['created_at'])) ?></td>
-                      <td><span class="pill <?= e(match ($request['status']) {
+                      <td data-label="Request"><a class="link" href="<?= url('/admin/requests/' . (int) $request['id']) ?>"><?= e(service_request_ref((int) $request['id'])) ?></a></td>
+                      <td data-label="Client"><b><?= e($request['client_name']) ?></b><span class="meta"><?= e($request['company_name']) ?></span></td>
+                      <td data-label="Service"><?= e($request['service_name']) ?></td>
+                      <td data-label="Requested"><?= e(format_date($request['created_at'])) ?></td>
+                      <td data-label="Status"><span class="pill <?= e(match ($request['status']) {
                           'approved' => 'ok',
                           'rejected' => 'high',
                           'under_review' => 'info',
                           default => 'med',
                       }) ?>"><?= e(request_status_label($request['status'])) ?></span></td>
+                      <td data-label=""><a class="link" href="<?= url('/admin/requests/' . (int) $request['id']) ?>"><?= in_array($request['status'], ['pending', 'under_review'], true) ? 'Review &amp; approve' : 'Open' ?></a></td>
                     </tr>
                   <?php endforeach; ?>
                 </tbody>
@@ -230,10 +140,13 @@
             <?php if ($pending): ?>
               <ul class="feed">
                 <?php foreach (array_slice($pending, 0, 5) as $row): ?>
-                  <li><b><?= e($row['client_name']) ?> — <?= e($row['service_name']) ?></b><span><?= e($row['company_name']) ?> · <?= e(format_date($row['created_at'])) ?></span></li>
+                  <li>
+                    <b><?= e($row['client_name']) ?> — <?= e($row['service_name']) ?></b>
+                    <span><?= e($row['company_name']) ?> · <?= e(format_date($row['created_at'])) ?></span>
+                    <a class="link" href="<?= url('/admin/requests/' . (int) $row['id']) ?>">Review &amp; approve &rarr;</a>
+                  </li>
                 <?php endforeach; ?>
               </ul>
-              <a class="btn ghost" style="margin-top: 12px; width: 100%" href="<?= url('/admin/services') ?>#service-requests">Review requests</a>
             <?php else: ?>
               <p class="sub" style="font-size: 12px">No requests are awaiting review.</p>
             <?php endif; ?>
@@ -256,19 +169,7 @@
         </div>
       </div>
 
-      <section class="card">
-        <div class="card-head"><div><h2>Service management</h2><p>Activate services, assign staff and track progress.</p></div></div>
-        <div class="quick">
-          <a href="<?= url('/admin/services') ?>#service-requests"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Review service requests<span>&rarr;</span></a>
-          <a href="<?= url('/admin/services') ?>#assignments"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span>Manage assignments<span>&rarr;</span></a>
-          <a href="<?= url('/admin/services') ?>#catalogue"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-scale"/></svg></span>Service catalogue<span>&rarr;</span></a>
-          <a href="<?= url('/admin/services') ?>#analytics"><span class="qi"><svg viewBox="0 0 24 24"><use href="#i-chart"/></svg></span>Service analytics<span>&rarr;</span></a>
-        </div>
-      </section>
-
-      <p class="note">Figures on this page are read from the portal database. Other workspace modules remain available from the sidebar.</p>
-      </div>
-      <div class="view" id="view-module" hidden></div>
+      <p class="note">Figures on this page are read live from the portal database.</p>
     </main>
   </div>
 </body>

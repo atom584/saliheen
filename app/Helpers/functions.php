@@ -37,6 +37,13 @@ function url(string $path = ''): string
     return base_path() . '/' . ltrim($path, '/');
 }
 
+function asset_url(string $path): string
+{
+    $file = APP_ROOT . '/' . ltrim($path, '/');
+    $version = is_file($file) ? (string) filemtime($file) : '';
+    return url($path) . ($version !== '' ? '?v=' . $version : '');
+}
+
 function absolute_url(string $path = ''): string
 {
     return rtrim((string) config('app_url'), '/') . url($path);
@@ -154,6 +161,21 @@ function format_date(?string $value, string $format = 'd M Y'): string
     return $timestamp ? date($format, $timestamp) : '—';
 }
 
+function timezone_label(string $name): string
+{
+    try {
+        $zone = new DateTimeZone($name);
+        $offset = $zone->getOffset(new DateTimeImmutable('now', $zone));
+    } catch (Exception) {
+        return 'UTC+6';
+    }
+
+    $hours = intdiv($offset, 3600);
+    $minutes = abs(intdiv($offset % 3600, 60));
+    $label = 'UTC' . ($hours >= 0 ? '+' : '') . $hours;
+    return $minutes === 0 ? $label : $label . ':' . str_pad((string) $minutes, 2, '0', STR_PAD_LEFT);
+}
+
 function service_status_label(string $status): string
 {
     return match ($status) {
@@ -161,6 +183,7 @@ function service_status_label(string $status): string
         'pending_approval' => 'Pending Approval',
         'under_review' => 'Under Review',
         'inactive' => 'Inactive',
+        'rejected' => 'Rejected',
         default => ucfirst(str_replace('_', ' ', $status)),
     };
 }
@@ -172,8 +195,18 @@ function service_status_tone(string $status): string
         'pending_approval' => 'med',
         'under_review' => 'info',
         'inactive' => 'neutral',
+        'rejected' => 'high',
         default => 'neutral',
     };
+}
+
+function client_service_status(array $service): string
+{
+    $status = (string) ($service['status'] ?? 'inactive');
+    if ($status !== 'active' && ($service['request_status'] ?? '') === 'rejected') {
+        return 'rejected';
+    }
+    return $status;
 }
 
 function request_status_label(string $status): string
@@ -221,4 +254,95 @@ function avatar_url(?string $path): ?string
 function oauth_configured(string $provider): bool
 {
     return OAuthService::configured($provider);
+}
+
+function money(float|int|string|null $amount, string $currency = 'BDT'): string
+{
+    if ($amount === null || $amount === '') {
+        return 'Custom quotation';
+    }
+    $value = (float) $amount;
+    $decimals = abs($value - round($value)) > 0.001 ? 2 : 0;
+    return trim($currency . ' ' . number_format($value, $decimals));
+}
+
+function invoice_reference(int $id): string
+{
+    return 'SA-INV-' . str_pad((string) $id, 4, '0', STR_PAD_LEFT);
+}
+
+function invoice_status_label(string $status): string
+{
+    return match ($status) {
+        'draft' => 'Draft',
+        'sent' => 'Payment due',
+        'awaiting_verification' => 'Awaiting verification',
+        'paid' => 'Paid',
+        'void' => 'Void',
+        default => ucfirst(str_replace('_', ' ', $status)),
+    };
+}
+
+function invoice_status_tone(string $status): string
+{
+    return match ($status) {
+        'paid' => 'ok',
+        'sent' => 'med',
+        'awaiting_verification' => 'info',
+        'void' => 'neutral',
+        default => 'neutral',
+    };
+}
+
+function payment_method_label(string $method): string
+{
+    return match ($method) {
+        'bkash' => 'bKash',
+        'bank' => 'Bank transfer',
+        'sslcommerz' => 'SSLCommerz',
+        default => ucfirst($method),
+    };
+}
+
+function payment_status_label(string $status): string
+{
+    return match ($status) {
+        'initiated' => 'Initiated',
+        'submitted' => 'Awaiting verification',
+        'verified' => 'Verified',
+        'rejected' => 'Rejected',
+        'failed' => 'Failed',
+        default => ucfirst($status),
+    };
+}
+
+function payment_status_tone(string $status): string
+{
+    return match ($status) {
+        'verified' => 'ok',
+        'submitted' => 'info',
+        'rejected', 'failed' => 'high',
+        default => 'neutral',
+    };
+}
+
+function billing_cycle_label(string $cycle): string
+{
+    return match ($cycle) {
+        'monthly' => 'per month',
+        'custom' => 'custom quotation',
+        default => 'one-time',
+    };
+}
+
+/**
+ * @return array<int, string>
+ */
+function split_lines(?string $text): array
+{
+    if ($text === null || trim($text) === '') {
+        return [];
+    }
+    $lines = preg_split('/\r\n|\r|\n/', $text) ?: [];
+    return array_values(array_filter(array_map('trim', $lines), static fn (string $line): bool => $line !== ''));
 }

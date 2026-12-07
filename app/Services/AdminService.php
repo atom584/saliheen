@@ -7,6 +7,7 @@ use App\Database\Database;
 use App\Models\AuditLog;
 use App\Models\ClientService;
 use App\Models\ServiceRequest;
+use App\Models\ServiceRequestMessage;
 use DateTime;
 use Throwable;
 
@@ -46,6 +47,34 @@ final class AdminService
         try {
             $pdo->beginTransaction();
 
+            if ($action === 'request_info') {
+                $requestId = (int) ($input['request_id'] ?? 0);
+                $request = ServiceRequest::findForUpdate($requestId);
+                if (!$request) {
+                    $pdo->rollBack();
+                    return ['ok' => false, 'message' => 'That service request no longer exists.'];
+                }
+                $body = is_string($input['message'] ?? null) ? trim($input['message']) : '';
+                if (mb_strlen($body) < 5) {
+                    $pdo->rollBack();
+                    return ['ok' => false, 'message' => 'Write the information you need from the client (at least 5 characters).'];
+                }
+                $notes = self::notesValue($input['admin_notes'] ?? '');
+                $staff = self::staffValue($input['assigned_staff'] ?? '');
+
+                ServiceRequest::markInfoRequested($requestId, $adminId, $notes, $staff);
+                ClientService::setStatusForRequest($requestId, 'under_review');
+                ServiceRequestMessage::create($requestId, $adminId, 'admin', $body);
+
+                $pdo->commit();
+                AuditLog::record('service_request.info_requested', 'service_request', $requestId, [
+                    'service_id' => (int) $request['service_id'],
+                    'company_id' => (int) $request['company_id'],
+                ]);
+                MailService::clientInfoRequested($request, $body);
+                return ['ok' => true, 'message' => 'Additional information requested from ' . $request['client_name'] . '.'];
+            }
+
             if (in_array($action, ['review', 'approve', 'reject'], true)) {
                 $requestId = (int) ($input['request_id'] ?? 0);
                 $request = ServiceRequest::findForUpdate($requestId);
@@ -59,11 +88,11 @@ final class AdminService
                 $startDate = self::startDate($input['start_date'] ?? '');
 
                 if ($action === 'review') {
-                    ServiceRequest::markReviewed($requestId, 'under_review', $adminId, $notes);
+                    ServiceRequest::markReviewed($requestId, 'under_review', $adminId, $notes, $staff);
                     ClientService::setStatusForRequest($requestId, 'under_review');
                     $message = 'Request marked as under review.';
                 } elseif ($action === 'approve') {
-                    ServiceRequest::markReviewed($requestId, 'approved', $adminId, $notes);
+                    ServiceRequest::markReviewed($requestId, 'approved', $adminId, $notes, $staff);
                     ClientService::activateForRequest(
                         (int) $request['user_id'],
                         (int) $request['company_id'],
@@ -71,12 +100,14 @@ final class AdminService
                         $requestId,
                         $startDate,
                         $staff,
-                        $notes
+                        null
                     );
+                    ServiceRequestMessage::create($requestId, $adminId, 'admin', 'Request approved. The service is now active in your client workspace.');
                     $message = 'Request approved and service activated.';
                 } else {
-                    ServiceRequest::markReviewed($requestId, 'rejected', $adminId, $notes);
-                    ClientService::setStatusForRequest($requestId, 'inactive');
+                    ServiceRequest::markReviewed($requestId, 'rejected', $adminId, $notes, $staff);
+                    ClientService::rejectForRequest($requestId);
+                    ServiceRequestMessage::create($requestId, $adminId, 'admin', 'This request was declined.');
                     $message = 'Request rejected.';
                 }
 
@@ -87,6 +118,9 @@ final class AdminService
                 ];
                 $pdo->commit();
                 AuditLog::record('service_request.' . $action, 'service_request', $requestId, $audit);
+                if ($action === 'approve') {
+                    MailService::clientServiceApproved($request);
+                }
                 return ['ok' => true, 'message' => $message . ' ' . $request['client_name'] . ' — ' . $request['service_name'] . '.'];
             }
 

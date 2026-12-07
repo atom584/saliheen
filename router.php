@@ -9,7 +9,8 @@ declare(strict_types=1);
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $root = __DIR__;
 
-if (preg_match('#^/(app|db|routes|setup)(/|$)#', $path)) {
+if (preg_match('#^/(app|db|routes|setup|storage|Documents|tests|\.git)(/|$)#i', $path)
+    || preg_match('#(?:^|/)\.|\.(?:sql|md|log|ini|zip|tar|gz|7z|rar|bak)$|^/(?:router|db-check)\.php$#i', $path)) {
     http_response_code(403);
     echo 'Forbidden';
     return true;

@@ -15,20 +15,20 @@ final class AuthService
 
     public static function currentUser(bool $refresh = false): ?array
     {
-        if ($refresh) {
+        $id = (int) ($_SESSION['user_id'] ?? 0);
+        if ($refresh || (int) (self::$cachedUser['id'] ?? 0) !== $id) {
             self::$cachedUser = null;
             self::$resolved = false;
         }
-        if (self::$resolved) {
-            return self::$cachedUser;
-        }
 
-        $id = (int) ($_SESSION['user_id'] ?? 0);
-        if ($id <= 0) {
-            return null;
-        }
-        $user = User::find($id);
-        if (!$user || $user['status'] !== 'active') {
+        $fingerprint = $_SESSION['auth_password_fingerprint'] ?? null;
+        $user = self::$resolved ? self::$cachedUser : ($id > 0 ? User::find($id) : null);
+        if (!$user || $user['status'] !== 'active'
+            || !is_string($fingerprint)
+            || !hash_equals(self::passwordFingerprint($user), $fingerprint)) {
+            unset($_SESSION['user_id'], $_SESSION['auth_password_fingerprint'], $_SESSION['authenticated_at'], $_SESSION['last_activity']);
+            self::$cachedUser = null;
+            self::$resolved = false;
             return null;
         }
 
@@ -37,12 +37,20 @@ final class AuthService
         return self::$cachedUser;
     }
 
+    private static function passwordFingerprint(array $user): string
+    {
+        return hash('sha256', 'auth-session-v1' . "\0" . (int) $user['id'] . "\0" . (string) ($user['password_hash'] ?? ''));
+    }
+
     public static function login(array $user): void
     {
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int) $user['id'];
+        $_SESSION['auth_password_fingerprint'] = self::passwordFingerprint($user);
         $_SESSION['authenticated_at'] = time();
         $_SESSION['last_activity'] = time();
+        self::$cachedUser = null;
+        self::$resolved = false;
     }
 
     public static function logout(): void
@@ -104,7 +112,9 @@ final class AuthService
         }
 
         if (password_needs_rehash((string) $user['password_hash'], PASSWORD_DEFAULT)) {
-            User::updatePasswordHashById((int) $user['id'], password_hash($password, PASSWORD_DEFAULT));
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            User::updatePasswordHashById((int) $user['id'], $hash);
+            $user['password_hash'] = $hash;
         }
 
         self::login($user);
@@ -113,8 +123,9 @@ final class AuthService
     }
 
     /**
-     * Consumes a verification token, marks the email verified and activates the
-     * service reserved during registration.
+     * Consumes a verification token and marks the email verified. Services
+     * selected at registration stay pending until an administrator approves
+     * them; legacy reserved assignments are still activated here.
      */
     public static function verifyEmail(string $token): ?array
     {
@@ -122,6 +133,27 @@ final class AuthService
         if ($userId === null) {
             return null;
         }
+        return self::completeEmailVerification($userId, 'account.email_verified');
+    }
+
+    /**
+     * Marks a client account verified when the firm has confirmed the address
+     * through another channel (for example, a failed verification email).
+     */
+    public static function verifyEmailByAdmin(int $userId, int $adminId): ?array
+    {
+        $user = User::find($userId);
+        if (!$user || $user['role'] !== 'client') {
+            return null;
+        }
+        if (!empty($user['email_verified_at'])) {
+            return $user;
+        }
+        return self::completeEmailVerification($userId, 'account.email_verified_by_admin', ['admin_id' => $adminId]);
+    }
+
+    private static function completeEmailVerification(int $userId, string $auditEvent, array $auditMeta = []): ?array
+    {
         User::markEmailVerified($userId);
         $user = User::find($userId);
         if (!$user) {
@@ -133,7 +165,7 @@ final class AuthService
                 AuditLog::record('service.activated_after_verification', 'user', $userId, ['company_id' => (int) $user['company_id']]);
             }
         }
-        AuditLog::record('account.email_verified', 'user', $userId);
+        AuditLog::record($auditEvent, 'user', $userId, $auditMeta);
         return $user;
     }
 
@@ -144,6 +176,8 @@ final class AuthService
             return null;
         }
         User::updatePasswordHash($userId, password_hash($password, PASSWORD_DEFAULT));
+        self::$cachedUser = null;
+        self::$resolved = false;
         $user = User::find($userId);
         if ($user) {
             AuditLog::record('auth.password_reset', 'user', $userId);

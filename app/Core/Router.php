@@ -271,7 +271,7 @@ final class Router
             error_log('Error view failed: ' . $error->getMessage());
             echo '<!doctype html><meta charset="utf-8"><title>' . ($isNotFound ? 'Page not found' : 'Method not allowed') . '</title>'
                 . '<h1>' . ($isNotFound ? 'Page not found' : 'Method not allowed') . '</h1>'
-                . '<p><a href="/">Return home</a></p>';
+                . '<p><a href="' . e(url('/')) . '">Return home</a></p>';
         }
     }
 }

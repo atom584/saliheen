@@ -6,7 +6,9 @@ namespace App\Services;
 use App\Database\Database;
 use App\Models\AuditLog;
 use App\Models\ClientService;
+use App\Models\ServicePackage;
 use App\Models\ServiceRequest;
+use App\Models\ServiceRequestMessage;
 use Throwable;
 
 final class ServiceAssignmentService
@@ -39,7 +41,7 @@ final class ServiceAssignmentService
     /**
      * @return array{ok: bool, message: string, request_id?: int, status?: string}
      */
-    public static function requestAdditional(array $user, int $serviceId, string $description = ''): array
+    public static function requestAdditional(array $user, int $serviceId, string $description = '', ?int $packageId = null): array
     {
         $service = ServiceCatalogService::byId($serviceId);
         if (!$service || $service['status'] !== 'active') {
@@ -49,28 +51,44 @@ final class ServiceAssignmentService
             return ['ok' => false, 'message' => 'Complete your company profile before requesting a service.'];
         }
 
+        $package = null;
+        if ($packageId !== null && $packageId > 0) {
+            $package = ServicePackage::usableForService($packageId, $serviceId);
+            if (!$package) {
+                return ['ok' => false, 'message' => 'The selected package is not available for this service.'];
+            }
+        }
+
         $companyId = (int) $user['company_id'];
         $pdo = Database::connection();
         $pdo->beginTransaction();
         try {
             $existing = ClientService::findForCompanyAndService($companyId, $serviceId);
+            $alreadyActive = $existing !== null && $existing['status'] === 'active';
 
-            if ($existing && $existing['status'] === 'active') {
-                $pdo->rollBack();
-                return ['ok' => false, 'message' => 'This service is already active for your company.'];
-            }
             if ($existing && in_array($existing['status'], ['pending_approval', 'under_review'], true)) {
                 $pdo->rollBack();
                 return ['ok' => false, 'message' => 'A request for this service is already awaiting review.'];
             }
 
-            $requestId = ServiceRequest::create((int) $user['id'], $companyId, $serviceId, $description);
+            $requestId = ServiceRequest::create((int) $user['id'], $companyId, $serviceId, $description, $package ? (int) $package['id'] : null);
 
-            if ($existing) {
-                ClientService::markRequested((int) $existing['id'], $requestId, (int) $user['id']);
-            } else {
-                ClientService::createRequested((int) $user['id'], $companyId, $serviceId, $requestId);
+            if (!$alreadyActive) {
+                if ($existing) {
+                    ClientService::markRequested((int) $existing['id'], $requestId, (int) $user['id']);
+                } else {
+                    ClientService::createRequested((int) $user['id'], $companyId, $serviceId, $requestId);
+                }
             }
+
+            ServiceRequestMessage::create(
+                $requestId,
+                (int) $user['id'],
+                'client',
+                $description !== ''
+                    ? $description
+                    : 'Service request submitted through the client portal.'
+            );
 
             $pdo->commit();
         } catch (Throwable $error) {
@@ -84,25 +102,28 @@ final class ServiceAssignmentService
         AuditLog::record('service.requested', 'service_request', $requestId, [
             'service_id' => $serviceId,
             'company_id' => $companyId,
+            'package_id' => $package ? (int) $package['id'] : null,
+            'service_active' => $alreadyActive,
         ]);
         MailService::notifyAdminServiceRequest($user, $service, $requestId);
 
         return [
             'ok' => true,
-            'message' => 'Your request has been submitted. Saliheen & Associates will review it before activation.',
+            'message' => $alreadyActive
+                ? 'Your requirements have been submitted against your active service. The firm will respond in the request thread.'
+                : 'Your request has been submitted. Saliheen & Associates will review it before activation.',
             'request_id' => $requestId,
-            'status' => 'pending_approval',
+            'status' => $alreadyActive ? 'active' : 'pending_approval',
         ];
     }
 
     /**
-     * Applies a service chosen before authentication after login or OAuth.
-     * New accounts receive the selected service immediately; existing accounts
-     * submit an additional-service request for admin approval.
+     * Applies a service chosen before authentication. The selection is always
+     * submitted as a request so the firm approves it before activation.
      *
      * @return array{applied: bool, mode?: string, message?: string}
      */
-    public static function attachSelectedAfterAuth(array $user, bool $newAccount): array
+    public static function attachSelectedAfterAuth(array $user, bool $newAccount = false): array
     {
         $token = ServiceCatalogService::currentToken();
         $service = ServiceCatalogService::adoptFromRequest();
@@ -111,24 +132,13 @@ final class ServiceAssignmentService
             return ['applied' => false];
         }
 
-        $companyId = (int) $user['company_id'];
-        $mode = $newAccount ? 'assigned' : 'requested';
-        $message = $newAccount
-            ? 'The selected service has been added to your dashboard.'
-            : 'Your additional service request has been submitted for firm review.';
-
-        if ($newAccount) {
-            self::assignInitial((int) $user['id'], $companyId, (int) $service['id']);
-        } else {
-            $result = self::requestAdditional($user, (int) $service['id'], 'Selected during sign-in.');
-            $message = $result['message'];
-        }
+        $result = self::requestAdditional($user, (int) $service['id'], 'Selected during sign-in.');
         if ($token !== '') {
             ServiceCatalogService::consumeToken($token);
         }
         ServiceCatalogService::clearSelected();
         ServiceCatalogService::clearCookie();
 
-        return ['applied' => true, 'mode' => $mode, 'message' => $message];
+        return ['applied' => true, 'mode' => 'requested', 'message' => $result['message']];
     }
 }

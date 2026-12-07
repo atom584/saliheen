@@ -24,7 +24,7 @@
     <section class="explore-body">
       <div class="container">
         <?php if ($isClient): ?>
-          <p class="selected-flash">You are signed in as <strong><?= e($user['full_name']) ?></strong><?= !empty($user['company_name']) ? ' · ' . e($user['company_name']) : '' ?>. Selecting a service here submits an additional service request for review.</p>
+          <p class="selected-flash">You are signed in as <strong><?= e($user['full_name']) ?></strong><?= !empty($user['company_name']) ? ' · ' . e($user['company_name']) : '' ?>. Selecting a service opens the request form, where you add your requirements and documents. <a href="<?= url('/client/dashboard') ?>" style="color:#1d4f83;font-weight:700">Go to My Dashboard</a></p>
         <?php elseif ($user !== null): ?>
           <p class="selected-flash">Administrator accounts do not request client services. Manage client services from <a href="<?= url('/admin/services') ?>" style="color:#1d4f83;font-weight:700">Service Management</a>.</p>
         <?php endif; ?>

@@ -5,7 +5,10 @@ namespace App\Services;
 
 use App\Database\Database;
 use App\Models\AuditLog;
+use App\Models\ClientService;
 use App\Models\Company;
+use App\Models\ServiceRequest;
+use App\Models\ServiceRequestMessage;
 use App\Models\User;
 use PDOException;
 use Throwable;
@@ -108,10 +111,11 @@ final class AccountService
     }
 
     /**
-     * Creates the company, user and initial service reservation in a single
-     * transaction. Returns a user-facing error instead of throwing.
+     * Creates the company and user in a single transaction, then submits the
+     * service chosen at registration for firm review. Returns a user-facing
+     * error instead of throwing.
      *
-     * @return array{ok: bool, user_id?: int, company_id?: int, errors?: array, error?: string}
+     * @return array{ok: bool, user_id?: int, company_id?: int, request_id?: int|null, errors?: array, error?: string}
      */
     public static function createClientAccount(
         array $data,
@@ -121,6 +125,7 @@ final class AccountService
         bool $emailVerified = false
     ): array {
         $pdo = Database::connection();
+        $requestId = null;
         try {
             $pdo->beginTransaction();
 
@@ -170,14 +175,6 @@ final class AccountService
                 'status' => 'active',
             ]);
 
-            if ($service) {
-                if ($emailVerified) {
-                    ServiceAssignmentService::assignInitial($userId, $companyId, (int) $service['id']);
-                } else {
-                    ServiceAssignmentService::reserveInitial($userId, $companyId, (int) $service['id']);
-                }
-            }
-
             if ($providerUserId !== null) {
                 \App\Models\OAuthAccount::link($userId, $provider, $providerUserId);
             }
@@ -203,12 +200,27 @@ final class AccountService
             return ['ok' => false, 'error' => 'Your account could not be created. Please try again.'];
         }
 
+        if ($service) {
+            $userRow = User::find($userId);
+            if ($userRow) {
+                $submission = ServiceAssignmentService::requestAdditional(
+                    $userRow,
+                    (int) $service['id'],
+                    'Service selected during registration.'
+                );
+                if ($submission['ok'] && !empty($submission['request_id'])) {
+                    $requestId = (int) $submission['request_id'];
+                }
+            }
+        }
+
         AuditLog::record('account.created', 'user', $userId, [
             'company_id' => $companyId,
             'provider' => $provider,
             'service_id' => $service['id'] ?? null,
+            'request_id' => $requestId,
         ]);
 
-        return ['ok' => true, 'user_id' => $userId, 'company_id' => $companyId];
+        return ['ok' => true, 'user_id' => $userId, 'company_id' => $companyId, 'request_id' => $requestId];
     }
 }

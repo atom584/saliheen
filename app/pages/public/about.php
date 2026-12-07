@@ -34,7 +34,7 @@
         <div class="container about-grid about-detail-grid">
           <div class="editorial-image-box library-image-box">
             <img
-              src="/images/legal-library.jpeg"
+              src="<?= url('/images/legal-library.jpeg') ?>"
               alt="Shelves of legal, tax, and court reference books"
               width="3120"
               height="4160"
@@ -55,7 +55,7 @@
               Bangladesh and overseas clients with Bangladeshi interests — from exporters and
               manufacturers to fintech, IT, BPO and banking clients.
             </p>
-            <a class="text-link" href="/services">EXPLORE OUR SERVICES ↗</a>
+            <a class="text-link" href="<?= url('/services') ?>">EXPLORE OUR SERVICES ↗</a>
           </div>
           <div class="firm-facts">
             <div class="firm-fact"><span>Head office</span><strong>Dhaka, Bangladesh</strong></div>
@@ -69,9 +69,19 @@
       <section class="section about-principal">
         <div class="container">
           <div class="principal-profile">
-            <div class="principal-portrait">
-              <div class="principal-monogram">NS</div>
-              <span class="principal-caption">Nazmus Saliheen · Barrister-at-Law</span>
+            <div class="principal-portrait principal-portrait-photo">
+              <figure class="principal-photo-wrap">
+                <img
+                  src="<?= url('/images/saliheen-hero-office.jpeg') ?>"
+                  alt="Nazmus Saliheen, Barrister-at-Law and Principal Lawyer"
+                  width="4160"
+                  height="3120"
+                  loading="lazy"
+                />
+                <figcaption class="principal-photo-caption">
+                  Nazmus Saliheen · Barrister-at-Law
+                </figcaption>
+              </figure>
             </div>
             <div class="principal-body">
               <div class="eyebrow">MEET OUR PRINCIPAL LAWYER</div>

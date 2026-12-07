@@ -15,7 +15,8 @@ final class SitePagesController
             'bodyClass' => 'home-page',
             'canonical' => '/',
             'footerVariant' => 'home',
-            'headerCta' => 'DISCUSS YOUR MATTER',
+            'headerCta' => 'BOOK A CONSULTATION',
+            'headerCtaHref' => '/book',
         ], 'public');
     }
 
@@ -48,6 +49,28 @@ final class SitePagesController
             'description' => 'Meet the professional team at Saliheen & Associates.',
             'bodyClass' => 'team-page',
             'canonical' => '/team',
+            'footerVariant' => 'compact',
+        ], 'public');
+    }
+
+    public static function privacy(): void
+    {
+        View::page('public/privacy', [
+            'title' => 'Privacy Policy | Saliheen & Associates',
+            'description' => 'How the Saliheen & Associates website and client portal handle account details, service records and communications.',
+            'bodyClass' => 'privacy-page',
+            'canonical' => '/privacy',
+            'footerVariant' => 'compact',
+        ], 'public');
+    }
+
+    public static function terms(): void
+    {
+        View::page('public/terms', [
+            'title' => 'Terms of Service | Saliheen & Associates',
+            'description' => 'Terms for using the Saliheen & Associates website and client portal, separate from professional engagement terms.',
+            'bodyClass' => 'terms-page',
+            'canonical' => '/terms',
             'footerVariant' => 'compact',
         ], 'public');
     }

@@ -8,10 +8,10 @@
   <title>Admin Sign In | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/auth.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/auth.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
 </head>
 <body class="portal auth-page">
   <main class="auth">
@@ -41,7 +41,18 @@
 
         <?= render_flash_alerts() ?>
 
-        <form class="auth-form" data-api="<?= url('/api/auth/login.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
+        <?php if (!empty($devCredentials)): ?>
+          <div class="dev-credentials" role="note">
+            <span class="dev-credentials-label">Development sign-in</span>
+            <dl>
+              <div><dt>Email</dt><dd><code><?= e($devCredentials['email']) ?></code></dd></div>
+              <div><dt>Password</dt><dd><code><?= e($devCredentials['password']) ?></code></dd></div>
+            </dl>
+            <p>Click a value to select it, then copy. This block only renders when <code>env</code> is <code>development</code>.</p>
+          </div>
+        <?php endif; ?>
+
+        <form class="auth-form" method="post" action="<?= url('/api/auth/login.php') ?>" data-api="<?= url('/api/auth/login.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
           <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
           <input type="hidden" name="scope" value="admin">
 

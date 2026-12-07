@@ -13,13 +13,13 @@
               services.
             </p>
             <div class="hero-actions">
-              <a class="btn" href="/contact#contact">DISCUSS YOUR MATTER</a
-              ><a class="btn-outline" href="/services">EXPLORE OUR SERVICES</a>
+              <a class="btn" href="<?= url('/book') ?>">BOOK A CONSULTATION</a
+              ><a class="btn-outline" href="<?= url('/services') ?>">EXPLORE OUR SERVICES</a>
             </div>
           </div>
           <div class="hero-image">
             <img
-              src="/images/saliheen-home-office.jpeg"
+              src="<?= url('/images/saliheen-hero-office.jpeg') ?>"
               alt="Nazmus Saliheen, Principal Lawyer, seated at her desk in a warmly lit office with legal books and a computer"
               width="4160"
               height="3120"
@@ -34,10 +34,10 @@
         <div class="container home-intro-grid">
           <div class="home-image-box">
             <img
-              src="/images/home-counsel.svg"
-              alt="Illustration of a courthouse facade"
-              width="960"
-              height="720"
+              src="<?= e(url('/images/home-governance-office.png')) ?>"
+              alt="Board papers, law reports and a laptop on the table of the firm's Dhaka governance office overlooking the city"
+              width="1536"
+              height="1024"
               loading="lazy"
             />
           </div>
@@ -59,7 +59,7 @@
               <li>Bangladesh law focus</li>
               <li>Remote or in person</li>
             </ul>
-            <a class="text-link home-more-link" href="/about">ABOUT THE FIRM ↗</a>
+            <a class="text-link home-more-link" href="<?= url('/about') ?>">ABOUT THE FIRM ↗</a>
           </div>
         </div>
       </section>
@@ -75,56 +75,56 @@
             </p>
           </div>
           <div class="grid3 home-service-grid">
-            <article class="service-card is-feature">
+            <a class="service-card is-feature" href="<?= e(url('/services/corporate-governance')) ?>">
               <div class="service-icon" aria-hidden="true">01</div>
               <h3>Online Corporate Governance</h3>
               <p>
                 Board and secretarial support delivered online, with governance routines and records
                 kept in order.
               </p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/cyber-governance')) ?>">
               <div class="service-icon" aria-hidden="true">02</div>
               <h3>Legal Cyber Risk</h3>
               <p>Practical protocols for data, e-signature and digital trust, aligned with Bangladesh requirements.</p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/labor-hr-governance')) ?>">
               <div class="service-icon" aria-hidden="true">03</div>
               <h3>Labor Law Governance</h3>
               <p>Employment documentation, workplace policy and labour compliance for daily operations.</p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/compliance-management')) ?>">
               <div class="service-icon" aria-hidden="true">04</div>
               <h3>Compliance Supervision</h3>
               <p>Ongoing monitoring of statutory filings, licences and compliance calendars.</p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/board-decision-support')) ?>">
               <div class="service-icon" aria-hidden="true">05</div>
               <h3>Board Decision Support</h3>
               <p>Short, clear board notes that set out the decision, the risk and the recommended course.</p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/disciplinary-adr')) ?>">
               <div class="service-icon" aria-hidden="true">06</div>
               <h3>Disciplinary Proceedings &amp; ADR</h3>
               <p>Support for internal disciplinary proceedings, mediation and arbitration.</p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/legal-financial-advisory')) ?>">
               <div class="service-icon" aria-hidden="true">07</div>
               <h3>Legal &amp; Financial Advisory</h3>
               <p>
                 Legal input on financing, investment and financial decisions, with chartered
                 accountants and merchant banks where needed.
               </p>
-              <a class="text-link" href="/services">LEARN MORE ↗</a>
-            </article>
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
           </div>
-          <a class="text-link home-more-link" href="/services">VIEW ALL PRACTICE AREAS ↗</a>
+          <a class="text-link home-more-link" href="<?= url('/services') ?>">VIEW ALL PRACTICE AREAS ↗</a>
         </div>
       </section>
 
@@ -156,50 +156,6 @@
                 Identify appropriate next steps based on the matter and the client's objectives.
               </p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section home-principal">
-        <div class="container principal-layout">
-          <figure class="principal-photo">
-            <img
-              src="/images/saliheen-home-office.jpeg"
-              alt="Nazmus Saliheen, Barrister-at-Law and Principal Lawyer, at her desk"
-              width="4160"
-              height="3120"
-              loading="lazy"
-            />
-            <figcaption>Nazmus Saliheen · Principal Lawyer</figcaption>
-          </figure>
-          <div>
-            <div class="eyebrow">PRINCIPAL LAWYER</div>
-            <h2 class="page-title">A Senior, Court-Tested Lawyer Behind the Advice.</h2>
-            <h3 class="principal-name">Nazmus Saliheen</h3>
-            <p class="principal-roles-line">
-              Barrister-at-Law, Lincoln's Inn · Advocate, Appellate Division of the Supreme Court of
-              Bangladesh
-            </p>
-            <p class="muted">
-              Owner &amp; Principal Lawyer of Saliheen &amp; Associates since 2011, with nearly 25
-              years of legal practice, research and teaching. Her earlier roles include Chairman
-              &amp; Principal Lawyer at A N M Associates, Head of Corporate Affairs at Chancery
-              Chambers, and adjunct faculty at Islamic University Chittagong.
-            </p>
-            <ul class="principal-highlights">
-              <li>Instrumental in amendments to the ICT Act 2006 and the Income Tax Ordinance 1984.</li>
-              <li>
-                Consultant to the Controller of Certifying Authorities on e-signature and digital
-                trust guidelines.
-              </li>
-              <li>ADR tribunal member and mediator for revenue and commercial disputes.</li>
-            </ul>
-            <p class="principal-education muted">
-              LL.M. International Trade Law, Northumbria University · Barrister-at-Law, Lincoln's
-              Inn · LL.B. (Hons.), University of London · MA &amp; BA English Literature, National
-              University
-            </p>
-            <a class="text-link" href="/team">VIEW PROFESSIONAL PROFILE ↗</a>
           </div>
         </div>
       </section>
@@ -332,7 +288,7 @@
               Speak with the firm about your board, compliance or financial matter and the
               appropriate next steps.
             </p>
-            <a class="btn" href="/contact#contact">DISCUSS YOUR MATTER</a>
+            <a class="btn" href="<?= url('/book') ?>">BOOK A CONSULTATION</a>
           </div>
         </div>
       </section>

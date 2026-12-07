@@ -7,7 +7,6 @@ use App\Middleware\CsrfMiddleware;
 use App\Middleware\RateLimitMiddleware;
 use App\Models\AuditLog;
 use App\Services\AuthService;
-use App\Services\ServiceAssignmentService;
 use App\Services\ServiceCatalogService;
 
 final class ServiceSelectionController
@@ -47,18 +46,12 @@ final class ServiceSelectionController
             if (empty($user['company_id'])) {
                 json_response(['ok' => false, 'error' => 'Complete your company profile before requesting a service.', 'code' => 'profile_incomplete'], 409);
             }
-            $result = ServiceAssignmentService::requestAdditional($user, (int) $service['id'], 'Requested from the Explore Services page.');
-            if (!$result['ok']) {
-                json_response(['ok' => false, 'error' => $result['message']], 409);
-            }
             ServiceCatalogService::clearSelected();
             ServiceCatalogService::clearCookie();
             json_response([
                 'ok' => true,
-                'mode' => 'requested',
-                'message' => $result['message'],
-                'request_id' => $result['request_id'] ?? null,
-                'service' => ['id' => (int) $service['id'], 'name' => $service['name']],
+                'mode' => 'redirect',
+                'redirect' => url('/client/requests/new?service=' . rawurlencode((string) $service['slug'])),
             ]);
         }
 

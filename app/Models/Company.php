@@ -43,4 +43,22 @@ final class Company
         $stmt->execute($params);
         return $stmt->fetchColumn() !== false;
     }
+
+    public static function updateProfile(int $id, array $data): void
+    {
+        $stmt = Database::connection()->prepare(
+            'UPDATE companies
+             SET name = :name, business_type = :business_type, country = :country,
+                 contact_email = :email, contact_phone = :phone
+             WHERE id = :id'
+        );
+        $stmt->execute([
+            ':name' => $data['company_name'],
+            ':business_type' => $data['business_type'],
+            ':country' => $data['country'],
+            ':email' => $data['email'] ?: null,
+            ':phone' => $data['phone'] ?: null,
+            ':id' => $id,
+        ]);
+    }
 }

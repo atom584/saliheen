@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Middleware;
 
+use App\Core\View;
 use App\Services\AuthService;
 
 final class AuthMiddleware
@@ -35,7 +36,9 @@ final class AuthMiddleware
             if ($json || wants_json()) {
                 json_response(['ok' => false, 'error' => 'Company profile incomplete.', 'code' => 'profile_incomplete'], 409);
             }
-            redirect('/register/complete');
+            http_response_code(409);
+            View::render('auth/company-unavailable', ['user' => $user]);
+            exit;
         }
         return $user;
     }

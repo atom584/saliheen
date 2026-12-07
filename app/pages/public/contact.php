@@ -110,7 +110,7 @@
             <h2>Let's Start with a Conversation.</h2>
             <p>Contact the firm to discuss your circumstances and enquire about next steps.</p>
           </div>
-          <a class="btn" href="/contact#contact">CONTACT OUR TEAM ↗</a>
+          <a class="btn" href="<?= url('/contact#contact') ?>">CONTACT OUR TEAM ↗</a>
         </div>
       </section>
     </main>

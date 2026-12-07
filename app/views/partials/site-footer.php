@@ -28,6 +28,8 @@ if ($isCompact) {
     $emails = ['info@nsaliheen.com', 'nazmus.nazlee@gmail.com'];
     $enquiryLabel = 'Enquire with the firm';
 }
+$links[] = ['Privacy Policy', '/privacy'];
+$links[] = ['Terms of Service', '/terms'];
 ?>
 <footer class="footer">
   <div class="container">

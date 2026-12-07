@@ -91,6 +91,7 @@
           <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
         </button>
         <a href="#" class="change-link" data-change>Change service</a>
+        ${mode === 'client' ? `<a href="${escapeHtml(dashboardUrl)}" class="change-link">Go to My Dashboard</a>` : ''}
         ${accountLink()}
       </div>`;
   };

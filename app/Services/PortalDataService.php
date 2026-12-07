@@ -18,19 +18,20 @@ final class PortalDataService
     /**
      * @return array{
      *   services: array, requests: array, requests_total: int, company: array|null,
-     *   counts: array{active:int, pending:int, review:int, inactive:int},
+     *   counts: array{active:int, pending:int, review:int, inactive:int, rejected:int},
      *   available:int
      * }
      */
     public static function clientPortalData(int $companyId, int $requestLimit = 20, int $requestOffset = 0): array
     {
         $services = ClientService::forCompany($companyId);
-        $counts = ['active' => 0, 'pending' => 0, 'review' => 0, 'inactive' => 0];
+        $counts = ['active' => 0, 'pending' => 0, 'review' => 0, 'inactive' => 0, 'rejected' => 0];
         foreach ($services as $service) {
-            match ($service['status']) {
+            match (client_service_status($service)) {
                 'active' => $counts['active']++,
                 'pending_approval' => $counts['pending']++,
                 'under_review' => $counts['review']++,
+                'rejected' => $counts['rejected']++,
                 default => $counts['inactive']++,
             };
         }
@@ -80,6 +81,28 @@ final class PortalDataService
     public static function adminServiceAssignments(): array
     {
         return ClientService::assignmentsForAdmin();
+    }
+
+    /**
+     * Client companies with their owning account and commercial totals.
+     *
+     * @return array<int, array>
+     */
+    public static function adminCompanies(): array
+    {
+        return Database::connection()->query(
+            "SELECT c.id, c.name, c.business_type, c.country, c.contact_email, c.contact_phone, c.created_at,
+                    u.id AS owner_id, u.full_name AS owner_name, u.email AS owner_email,
+                    u.status AS owner_status, u.email_verified_at,
+                    (SELECT COUNT(*) FROM client_services cs WHERE cs.company_id = c.id AND cs.status = 'active') AS active_services,
+                    (SELECT COUNT(*) FROM client_services cs WHERE cs.company_id = c.id AND cs.status IN ('pending_approval','under_review')) AS pending_services,
+                    (SELECT COUNT(*) FROM service_requests sr WHERE sr.company_id = c.id) AS request_count,
+                    (SELECT COALESCE(SUM(i.amount), 0) FROM invoices i WHERE i.company_id = c.id AND i.status = 'paid') AS paid_total,
+                    (SELECT COALESCE(SUM(i.amount), 0) FROM invoices i WHERE i.company_id = c.id AND i.status IN ('sent','awaiting_verification')) AS due_total
+             FROM companies c
+             LEFT JOIN users u ON u.company_id = c.id AND u.role = 'client'
+             ORDER BY c.created_at DESC, c.id DESC"
+        )->fetchAll();
     }
 
     /**

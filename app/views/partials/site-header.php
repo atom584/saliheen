@@ -5,11 +5,11 @@ $navUrl = static function (string $path): string {
     return function_exists('url') ? url($path) : $path;
 };
 $headerCta = isset($headerCta) ? (string) $headerCta : 'BOOK A CONSULTATION';
-$headerCtaHref = isset($headerCtaHref) ? (string) $headerCtaHref : '/contact#contact';
+$headerCtaHref = isset($headerCtaHref) ? (string) $headerCtaHref : '/book';
 ?>
     <div class="topbar">
       <div class="container">
-        <span>Independent Legal Guidance. Professional Service.</span>
+        <span class="topbar-note">Independent Legal Guidance. Professional Service.</span>
         <span>Appointments By Prior Arrangement</span>
       </div>
     </div>

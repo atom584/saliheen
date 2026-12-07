@@ -30,6 +30,19 @@ return [
 
     'admin_email' => 'admin@nsaliheen.local',
 
+    // Shown on /admin-login only while env is development.
+    'dev_login' => [
+        'email' => 'admin@nsaliheen.local',
+        'password' => 'AdminDev12345',
+    ],
+
+    // Shown on /login only while env is development.
+    'dev_client_login' => [
+        'email' => 'test.client@example.com',
+        'password' => 'ClientTest#2026',
+        'company' => 'Test Client Holdings Ltd',
+    ],
+
     'security' => [
         'secure_cookies' => false,
         'session_lifetime' => 7200,

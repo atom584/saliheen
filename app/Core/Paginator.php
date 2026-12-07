@@ -14,17 +14,18 @@ final class Paginator
         int $perPage,
         int $current,
         private string $basePath,
-        private string $fragment = ''
+        private string $fragment = '',
+        private string $pageKey = 'page'
     ) {
         $this->perPage = max(1, $perPage);
         $this->total = max(0, $total);
         $this->current = $this->total === 0 ? 1 : min(max(1, $current), $this->lastPage());
     }
 
-    public static function fromRequest(int $total, int $perPage, string $basePath, string $fragment = ''): self
+    public static function fromRequest(int $total, int $perPage, string $basePath, string $fragment = '', string $pageKey = 'page'): self
     {
-        $page = isset($_GET['page']) && is_scalar($_GET['page']) ? (int) $_GET['page'] : 1;
-        return new self($total, $perPage, $page, $basePath, $fragment);
+        $page = isset($_GET[$pageKey]) && is_scalar($_GET[$pageKey]) ? (int) $_GET[$pageKey] : 1;
+        return new self($total, $perPage, $page, $basePath, $fragment, $pageKey);
     }
 
     public function total(): int
@@ -105,9 +106,9 @@ final class Paginator
     public function url(int $page): string
     {
         $query = $_GET;
-        unset($query['page']);
+        unset($query[$this->pageKey]);
         if ($page > 1) {
-            $query['page'] = $page;
+            $query[$this->pageKey] = $page;
         }
         $query = array_filter($query, static fn ($value): bool => $value !== '' && $value !== null);
         $queryString = http_build_query($query);

@@ -27,4 +27,16 @@ final class AuditLog
             error_log('Audit log failed: ' . $error->getMessage());
         }
     }
+
+    public static function latestForUser(int $userId, string $event): ?string
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT created_at FROM audit_logs
+             WHERE actor_user_id = :user AND event = :event
+             ORDER BY id DESC LIMIT 1'
+        );
+        $stmt->execute([':user' => $userId, ':event' => $event]);
+        $value = $stmt->fetchColumn();
+        return $value === false ? null : (string) $value;
+    }
 }

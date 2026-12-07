@@ -18,9 +18,11 @@ final class VerifyController
         if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
             $token = '';
         }
-        $sent = ($_GET['sent'] ?? '') === '1';
+        $sentState = isset($_GET['sent']) && is_string($_GET['sent']) ? $_GET['sent'] : '';
+        $sent = $sentState === '1';
+        $sendFailed = $sentState === '0';
         $user = AuthService::currentUser();
 
-        View::render('auth/verify', compact('email', 'token', 'sent', 'user'));
+        View::render('auth/verify', compact('email', 'token', 'sent', 'sendFailed', 'user'));
     }
 }

@@ -8,10 +8,10 @@
   <title>Reset Password | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/auth.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/auth.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
 </head>
 <body class="portal auth-page">
   <main class="auth">
@@ -44,7 +44,7 @@
         <?php else: ?>
           <p class="lead">Enter a new password for your client account. You will be returned to the sign-in page when it is updated.</p>
 
-          <form class="auth-form" data-api="<?= url('/api/auth/reset-password.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
+          <form class="auth-form" method="post" action="<?= url('/api/auth/reset-password.php') ?>" data-api="<?= url('/api/auth/reset-password.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
             <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="token" value="<?= e($token) ?>">
 

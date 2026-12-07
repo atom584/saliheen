@@ -8,10 +8,10 @@
   <title>Client Registration | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/auth.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/auth.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
 </head>
 <body class="portal auth-page">
   <main class="auth">
@@ -80,7 +80,7 @@
 
         <div class="divider">or register with email</div>
 
-        <form class="auth-form" data-api="<?= url('/api/auth/register.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
+        <form class="auth-form" method="post" action="<?= url('/api/auth/register.php') ?>" data-api="<?= url('/api/auth/register.php') ?>" data-csrf="<?= e(csrf_token()) ?>" novalidate>
           <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
           <?php if ($selectionToken !== ''): ?><input type="hidden" name="selection" value="<?= e($selectionToken) ?>"><?php endif; ?>
           <div class="form-grid">
@@ -179,7 +179,7 @@
             </div>
 
             <div class="field span-2">
-              <label class="check"><input type="checkbox" name="terms" required> <span>I accept the <b>Terms of Service</b> and <b>Privacy Policy</b>, and confirm that I am authorised to register this company.</span></label>
+              <label class="check"><input type="checkbox" name="terms" required> <span>I accept the <a href="<?= e(url('/terms')) ?>" target="_blank" rel="noopener"><b>Terms of Service</b></a> and <a href="<?= e(url('/privacy')) ?>" target="_blank" rel="noopener"><b>Privacy Policy</b></a>, and confirm that I am authorised to register this company.</span></label>
             </div>
           </div>
 
@@ -191,7 +191,7 @@
 
         <div class="auth-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <span><b>One account, one company.</b> Your account is linked to a single company. Your selected service activates after email verification, and additional services remain pending until the firm approves them.</span>
+          <span><b>One account, one company.</b> Your account is linked to a single company. Your selected service is submitted to the firm as a service request and appears in your workspace once it is approved.</span>
         </div>
       </div>
 

@@ -5,6 +5,7 @@ namespace App\Controllers\Pages\Admin;
 
 use App\Core\View;
 use App\Middleware\AuthMiddleware;
+use App\Models\Payment;
 use App\Services\PortalDataService;
 
 final class DashboardController
@@ -19,10 +20,7 @@ final class DashboardController
             PortalDataService::adminRecentRequests(50),
             static fn (array $row): bool => in_array($row['status'], ['pending', 'under_review'], true)
         ));
-        $maxRegistrations = 1;
-        foreach ($analytics['trend'] as $month) {
-            $maxRegistrations = max($maxRegistrations, (int) $month['registrations']);
-        }
+        $pendingPayments = count(Payment::pendingForAdmin());
         $initials = initials_from_name((string) $admin['full_name']);
         $flashHtml = render_flash_alerts();
 
@@ -32,7 +30,7 @@ final class DashboardController
             'analytics',
             'recentRequests',
             'pending',
-            'maxRegistrations',
+            'pendingPayments',
             'initials',
             'flashHtml'
         ));

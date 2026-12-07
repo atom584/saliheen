@@ -8,10 +8,10 @@
   <title>Complete Registration | Saliheen &amp; Associates</title>
   <link rel="icon" type="image/svg+xml" href="<?= url('/images/saliheen-favicon.svg') ?>">
   <link rel="icon" type="image/png" sizes="64x64" href="<?= url('/images/saliheen-favicon.png') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/portal.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/auth.css') ?>">
-  <link rel="stylesheet" href="<?= url('/portal/services.css') ?>">
-  <script src="<?= url('/portal/account.js') ?>" defer></script>
+  <link rel="stylesheet" href="<?= asset_url('/portal/portal.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/auth.css') ?>">
+  <link rel="stylesheet" href="<?= asset_url('/portal/services.css') ?>">
+  <script src="<?= asset_url('/portal/account.js') ?>" defer></script>
 </head>
 <body class="portal auth-page">
   <main class="auth">
@@ -53,7 +53,7 @@
           </div>
         <?php endif; ?>
 
-        <form class="auth-form" data-api="<?= url('/api/auth/complete-oauth.php') ?>" data-csrf="<?= e(csrf_token()) ?>" data-register-url="<?= url('/register') ?>" novalidate>
+        <form class="auth-form" method="post" action="<?= url('/api/auth/complete-oauth.php') ?>" data-api="<?= url('/api/auth/complete-oauth.php') ?>" data-csrf="<?= e(csrf_token()) ?>" data-register-url="<?= url('/register') ?>" novalidate>
           <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
           <div class="form-grid">
             <div class="field span-2">
@@ -131,7 +131,7 @@
             </div>
 
             <div class="field span-2">
-              <label class="check"><input type="checkbox" name="terms" required> <span>I accept the <b>Terms of Service</b> and <b>Privacy Policy</b>, and confirm that I am authorised to register this company.</span></label>
+              <label class="check"><input type="checkbox" name="terms" required> <span>I accept the <a href="<?= e(url('/terms')) ?>" target="_blank" rel="noopener"><b>Terms of Service</b></a> and <a href="<?= e(url('/privacy')) ?>" target="_blank" rel="noopener"><b>Privacy Policy</b></a>, and confirm that I am authorised to register this company.</span></label>
             </div>
           </div>
 

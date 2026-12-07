@@ -13,7 +13,7 @@
             </div>
             <div class="editorial-image-box">
               <img
-                src="/images/home-counsel.svg"
+                src="<?= url('/images/home-counsel.svg') ?>"
                 alt="Illustration of a courthouse facade"
                 width="960"
                 height="720"
@@ -23,61 +23,61 @@
             </div>
           </div>
           <div class="grid3">
-            <article class="service-card">
+            <a class="service-card" href="<?= e(url('/services/corporate-governance')) ?>">
               <div class="service-icon">▤</div>
               <h3>Online Corporate Governance</h3>
               <p>
                 Board and AGM papers, minutes, resolutions, registers, annual returns and governance
                 calendars — an outsourced, online governance function for your company.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/cyber-governance')) ?>">
               <div class="service-icon">◈</div>
               <h3>Legal Cyber Risk</h3>
               <p>
                 Risk assessment, data protection policies, incident response protocols and vendor
                 contract review, supporting ICT governance and digital trust.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/labor-hr-governance')) ?>">
               <div class="service-icon">⚖</div>
               <h3>Labor Law Governance</h3>
               <p>
                 Employment contracts, HR policies, compliance audits and termination advice, aligned
                 with Bangladesh labour law and everyday workforce governance.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/compliance-management')) ?>">
               <div class="service-icon">§</div>
               <h3>Compliance Supervision</h3>
               <p>
                 Supervision of customs, income tax, VAT and licensing obligations, with revenue-law
                 and customs-dispute support and a quarterly board compliance report.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/board-decision-support')) ?>">
               <div class="service-icon">▦</div>
               <h3>Board Decision Support</h3>
               <p>
                 Short legal risk notes and considered opinions before major board decisions, giving
                 directors a clear view of exposure and next steps.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/disciplinary-adr')) ?>">
               <div class="service-icon">⇄</div>
               <h3>Disciplinary Proceedings &amp; ADR</h3>
               <p>
                 Domestic inquiries, mediation and arbitration support for workplace and commercial
                 disputes — in person in Dhaka or online.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
-            <article class="service-card">
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
+            <a class="service-card" href="<?= e(url('/services/legal-financial-advisory')) ?>">
               <div class="service-icon">✧</div>
               <h3>Legal &amp; Financial Advisory</h3>
               <p>
@@ -85,8 +85,8 @@
                 cross-border payments, due diligence, directors' duties and anti-money-laundering
                 policies.
               </p>
-              <a class="text-link" href="/contact#contact">DISCUSS YOUR NEEDS ↗</a>
-            </article>
+              <span class="text-link">VIEW SERVICE DETAILS ↗</span>
+            </a>
           </div>
           <div class="services-notes">
             <p class="services-positioning">

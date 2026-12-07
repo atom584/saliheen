@@ -12,7 +12,15 @@
           </div>
           <div class="team-profile">
             <article class="team-card">
-              <div class="team-placeholder">NS</div>
+              <figure class="team-portrait">
+                <img
+                  src="<?= url('/images/saliheen-hero-office.jpeg') ?>"
+                  alt="Nazmus Saliheen, Barrister-at-Law and Principal Lawyer"
+                  width="4160"
+                  height="3120"
+                  loading="lazy"
+                />
+              </figure>
               <h3>Nazmus Saliheen</h3>
               <p>
                 Barrister-at-Law, Lincoln’s Inn<br />Advocate, Appellate Division of the Supreme

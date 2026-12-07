@@ -5,12 +5,13 @@ $title = isset($title) ? (string) $title : 'Saliheen & Associates';
 $description = isset($description) ? (string) $description : '';
 $bodyClass = isset($bodyClass) ? (string) $bodyClass : '';
 $canonical = $canonical ?? null;
-$themeColor = isset($themeColor) ? (string) $themeColor : '#171717';
+$themeColor = isset($themeColor) ? (string) $themeColor : '#4C3336';
 $styles = isset($styles) && is_array($styles) ? $styles : ['/css/styles.css'];
 $scripts = isset($scripts) && is_array($scripts) ? $scripts : ['/js/site.js'];
 $headerCta = isset($headerCta) ? (string) $headerCta : 'BOOK A CONSULTATION';
-$headerCtaHref = isset($headerCtaHref) ? (string) $headerCtaHref : '/contact#contact';
+$headerCtaHref = isset($headerCtaHref) ? (string) $headerCtaHref : '/book';
 $footerVariant = isset($footerVariant) ? (string) $footerVariant : 'compact';
+$whatsappDigits = \App\Services\ContactSettings::effectiveNumberSafe();
 ?>
 <!doctype html>
 <html lang="en">
@@ -37,13 +38,16 @@ $footerVariant = isset($footerVariant) ? (string) $footerVariant : 'compact';
     <link rel="icon" type="image/svg+xml" href="<?= e(url('/images/saliheen-favicon.svg')) ?>" />
     <link rel="icon" type="image/png" sizes="64x64" href="<?= e(url('/images/saliheen-favicon.png')) ?>" />
     <?php foreach ($styles as $href): ?>
-    <link rel="stylesheet" href="<?= e(url((string) $href)) ?>" />
+    <link rel="stylesheet" href="<?= e(asset_url((string) $href)) ?>" />
     <?php endforeach; ?>
     <?php foreach ($scripts as $src): ?>
-    <script src="<?= e(url((string) $src)) ?>" defer></script>
+    <script src="<?= e(asset_url((string) $src)) ?>" defer></script>
     <?php endforeach; ?>
+    <?php if ($bodyClass === 'booking-page'): ?>
+    <script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }</script>
+    <?php endif; ?>
   </head>
-  <body class="<?= e($bodyClass) ?>">
+  <body class="<?= e($bodyClass) ?>" data-whatsapp="<?= e($whatsappDigits) ?>">
     <?php require APP_PATH . '/views/partials/site-header.php'; ?>
 
     <?= $content ?>
